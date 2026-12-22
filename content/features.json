@@ -1,0 +1,52 @@
+{
+  "_help": "The show's recurring features. Each gets a page and a place in the Features menu. 'text' is the card copy, taken from the YouTube playlist description where there is one; change it only if the playlist description changes. Videos come from the playlist's YouTube feed on every build; 'snapshot' is the fallback list (as at 22 Dec 2026) if the feed can't be reached. 'chapters' matches chapter titles in content/episodes.json, so each page can also point to the moment in each full episode.",
+  "features": [
+    {
+      "key": "cold-open", "title": "The Cold Open", "path": "cold-open/",
+      "logo": ["logo-cold-open.png", 751, 220],
+      "text": "The conversation the snow world is having this week, from new tricks to new films.",
+      "chapters": "first"
+    },
+    {
+      "key": "commentary", "title": "The Commentary Booth", "path": "commentary-booth/",
+      "logo": ["logo-commentary-booth.png", 791, 220],
+      "playlist": "PLelGTIU0klzg",
+      "text": "Your best clips from the mountains, called live by the BBC's Olympic commentary team, Ed Leigh and Tim Warwood.",
+      "extra": "Got a trick, a crash or a story? Send it to edandtim@snowglobe.world and it could end up in the booth.",
+      "chapters": "commentary|booth|your clips",
+      "snapshot": ["viQN4WQiTQ4", "xIcVpdF72uI", "BMyDb8u1Vso", "m_T1hl_9pxo", "8k0onpjRjeg", "GcAKZ26CBzQ", "XASAI0x0KLU", "psfYrF5OJ-8", "qtA3mHaXzcw", "FYVdANKQG5k", "4SU0-_tKqFA"]
+    },
+    {
+      "key": "forecast", "title": "Ed's Snow Forecast", "path": "snow-forecast/",
+      "logo": ["logo-forecast-title.png", 720, 262],
+      "playlist": "PLXcgaZlcxG3M",
+      "text": "Ed Leigh takes you through everything you need to know for a weekend on the slopes, powered by the mighty Snow-Forecast.com.",
+      "chapters": "forecast",
+      "snapshot": ["3Oaxnnr4NhA", "REDQ18ZNe2o", "ddPDiQZIaGY", "OG0AiYalYfQ", "_99HbaCynE4", "aapb58oRkvk"]
+    },
+    {
+      "key": "gear", "title": "Gear Science", "path": "gear-science/",
+      "logo": ["logo-gear.png", 560, 300],
+      "playlist": "PLMtyDbObavko",
+      "text": "Our favourite gear, reviewed: one board, jacket or base layer at a time, by riders who use it every day.",
+      "chapters": "gear science",
+      "snapshot": ["wxrrhvUEggM"]
+    },
+    {
+      "key": "interview", "title": "The Interview", "path": "interviews/",
+      "logo": ["logo-interview.png", 766, 220],
+      "playlist": "PLA-P3MBclI6o",
+      "text": "Icons from ski and snowboarding as you've never seen them before.",
+      "chapters": "interview",
+      "snapshot": ["BfVC7eVIDAA", "4EqRnFXYrh4", "H5mRhTov0Fw", "02p8u70I37g"]
+    },
+    {
+      "key": "competition", "title": "Competition Highlights", "path": "competition-highlights/",
+      "logo": ["logo-competition-highlights.png", 711, 220],
+      "playlist": "PLfr_rM66q7RA",
+      "text": "Ed Leigh and Tim Warwood bring you the very best highlights from top comps around the world.",
+      "chapters": "highlights",
+      "snapshot": ["98LU_mBEluo", "Axug0Gu-b_s", "uirrE29uqfs", "0BY2kP1FAl0"]
+    }
+  ]
+}

@@ -1,0 +1,424 @@
+{
+  "_help": "Editorial layer on top of the Buzzsprout feed. Key = episode number in the feed (or 'trailer'). Every field is optional: a new episode publishes from the feed alone and anything added here improves it on the next build. summary: 2 to 3 sentences answering 'what is this episode about', opening with the topical segment (it opens the show), used for the meta description, FAQ and AI answers. takeaways: short factual bullets. chapters: [{t:'mm:ss', title}] becomes seekable chapters and Google key moments. quotes: [{t, speaker, text}] short pull quotes from the episode. speakers: maps Buzzsprout transcript labels to names (labels change per episode). art: path to local episode artwork in public/ (the 4:5 thumbnail). guests: slugs in people.json, merged with Slate's guest list. Sources for episodes 1 to 5: Atlas episode analysis and transcript search, 4 Dec 2026.",
+  "trailer": {
+    "summary": "A two-minute introduction to Snow Globe from Ed Leigh and Tim Warwood: why they are making a show about the mountains, what is in it, and how to send in your clips and join the free Patreon.",
+    "takeaways": [
+      "Snow Globe is a weekly ski and snowboard show from Ed Leigh and Tim Warwood.",
+      "The hosts describe the mountain community as open and inclusive, and want everyone out enjoying the mountains.",
+      "The free Patreon has behind-the-scenes clips, event tickets and extended interviews."
+    ]
+  },
+  "1": {
+    "summary": "Recorded the morning after the UK premiere of We Can't Not, Ed and Tim ask whether the Legs of Steel film starring Paddy Graham and narrated by Sean Bean is the best ski movie ever made. Ed's first snow forecast of the season explains what a record-strength El Niño could mean for North America, Japan and Europe. Team USA halfpipe skier Hunter Hess then tells the full story of the press-conference remark that led to a rebuke from President Trump and thousands of threats before the Milano Cortina Olympics.",
+    "guests": [
+      "hunter-hess",
+      "paddy-graham",
+      "billy-morgan",
+      "dan-milner"
+    ],
+    "topics": [
+      "We Can't Not review",
+      "El Niño snow forecast",
+      "Hunter Hess interview",
+      "Olympic politics and online abuse of athletes",
+      "The Real Loser Project"
+    ],
+    "takeaways": [
+      "We Can't Not, directed by Adam Gendal for Legs of Steel and starring Paddy Graham, premiered in the UK at BFI Southbank.",
+      "Ed's first forecast of the season warns that European snowfall this winter is a lottery under a very strong El Niño: stay flexible and aim high.",
+      "Hunter Hess describes the political backlash before Milano Cortina, the threats that followed, and the injuries that derailed his Games.",
+      "Hess's Real Loser Project raised around $60,000 for the charity Stoked."
+    ],
+    "chapters": [
+      {
+        "t": "0:00",
+        "title": "Intro and the We Can't Not premiere"
+      },
+      {
+        "t": "8:13",
+        "title": "Snow forecast: what El Niño means for this winter"
+      },
+      {
+        "t": "13:21",
+        "title": "Hunter Hess interview"
+      },
+      {
+        "t": "44:11",
+        "title": "Mountain Misdemeanours with Hunter Hess"
+      },
+      {
+        "t": "45:44",
+        "title": "The Real Loser Project and premiere red carpet"
+      }
+    ],
+    "quotes": [
+      {
+        "t": "1:23",
+        "speaker": "Hunter Hess",
+        "text": "I even got death threats on LinkedIn."
+      }
+    ],
+    "speakers": {
+      "SPEAKER_07": "Ed Leigh",
+      "SPEAKER_08": "Tim Warwood",
+      "SPEAKER_02": "Hunter Hess"
+    },
+    "forecast": true
+  },
+  "2": {
+    "summary": "Fresh from winning Best Sports Commentators at the Broadcast Sports Awards, Tim has an apology to make about two titles he has claimed for years. Bear Grylls, interviewed at his home, talks about the skydiving accident that broke three vertebrae and reshaped his life, survival TV and his friendships in the Verbier freeride scene. Plus a Salomon Assassin review and the weekly snow forecast.",
+    "guests": [
+      "bear-grylls"
+    ],
+    "topics": [
+      "Broadcast Sports Awards",
+      "Bear Grylls interview",
+      "Salomon Assassin review",
+      "Snow forecast",
+      "Jenny Jones' Tignes workshops"
+    ],
+    "takeaways": [
+      "Ed and Tim won Best Sports Commentators of the Year at the Broadcast Sports Awards in London.",
+      "Tim admits two achievements he long claimed were actually second and third places.",
+      "Bear Grylls on his skydiving accident in his early twenties, why he nearly turned down survival TV, and hosting New Zealand freeriders in Verbier.",
+      "Gear Science: Tim reviews the Salomon Assassin, which Salomon pitches as a one-board quiver.",
+      "Ed's forecast: 36 resorts open worldwide as of 6 November, with California getting the best early snow."
+    ],
+    "chapters": [
+      {
+        "t": "0:00",
+        "title": "Intro, the awards and Tim's apology"
+      },
+      {
+        "t": "6:57",
+        "title": "Your messages and Jenny Jones' workshops"
+      },
+      {
+        "t": "11:10",
+        "title": "Gear Science: Salomon Assassin"
+      },
+      {
+        "t": "14:05",
+        "title": "Bear Grylls interview"
+      },
+      {
+        "t": "32:08",
+        "title": "Mountain Misdemeanours with Bear Grylls"
+      },
+      {
+        "t": "36:22",
+        "title": "Ed's snow forecast"
+      },
+      {
+        "t": "38:53",
+        "title": "The commentary booth"
+      }
+    ],
+    "speakers": {
+      "SPEAKER_04": "Ed Leigh",
+      "SPEAKER_07": "Tim Warwood",
+      "SPEAKER_06": "Tim Warwood",
+      "SPEAKER_02": "Bear Grylls"
+    },
+    "forecast": true
+  },
+  "3": {
+    "summary": "Ed and Tim break down the McTaki, the trick South Korean snowboarder Chaeun 'Taki' Lee landed at Stomping Grounds by putting Mike McGill's 40-year-old McTwist on a new axis. New Zealand freeskier Janina Kuzma, interviewed on the hill at Cardrona, covers going from freeride to halfpipe, skiing her career without an ACL, qualifying as a guide and how athletes' contracts once treated pregnancy. Plus a review of the film First Tracks and the season's first big snow forecast.",
+    "guests": [
+      "janina-kuzma"
+    ],
+    "topics": [
+      "The McTaki",
+      "Snowboard trick innovation",
+      "Janina Kuzma interview",
+      "First Tracks review",
+      "Snow forecast"
+    ],
+    "takeaways": [
+      "The McTaki reworks the McTwist, invented by Mike McGill in the mid-1980s, onto a new axis.",
+      "Ed argues the shift from ever-bigger spins to new axes makes this one of the most exciting times in snowboarding in years.",
+      "Janina Kuzma tore her ACL six weeks before the Pyeongchang Olympics and skied on without it.",
+      "Some athlete contracts used to class pregnancy as an injury, giving sponsors grounds to end deals.",
+      "First Tracks, from Ed Blomfield with Nidecker and Sorel, tells how the boot shaped early snowboarding."
+    ],
+    "chapters": [
+      {
+        "t": "0:00",
+        "title": "The McTaki breakdown"
+      },
+      {
+        "t": "7:38",
+        "title": "Janina Kuzma interview at Cardrona"
+      },
+      {
+        "t": "30:53",
+        "title": "New Zealand spring and the snow forecast"
+      },
+      {
+        "t": "36:37",
+        "title": "Review: First Tracks"
+      },
+      {
+        "t": "42:28",
+        "title": "The electronic mailbox"
+      },
+      {
+        "t": "47:44",
+        "title": "The commentary booth"
+      }
+    ],
+    "speakers": {
+      "SPEAKER_04": "Ed Leigh",
+      "SPEAKER_02": "Tim Warwood",
+      "SPEAKER_13": "Tim Warwood",
+      "SPEAKER_08": "Janina Kuzma"
+    },
+    "forecast": true
+  },
+  "4": {
+    "summary": "A celebration of the riders over 40 still giving it everything, led by Midlife Crisis's new film Fast Forward, with Todd Richards still landing big spins at 56. Christian Stevenson, better known as DJ BBQ, tells the story of his career from the snowboard film Blindside and Jamiroquai music videos to barbecue. Ed's forecast covers huge early snow in Japan, California and the Western Alps, and a listener challenges the McTaki's name.",
+    "guests": [
+      "christian-stevenson"
+    ],
+    "topics": [
+      "Fast Forward by Midlife Crisis",
+      "Late-career riders",
+      "Christian Stevenson (DJ BBQ) interview",
+      "Snow forecast: Japan, California, Western Alps",
+      "Controversy Corner: the McTaki and the Sato flip"
+    ],
+    "takeaways": [
+      "Ed and Tim review Midlife Crisis's Fast Forward, Salomon's new film and Finn Bilous's 15-minute New Zealand film.",
+      "Christian Stevenson (DJ BBQ) traces his path from making Blindside and directing music videos to barbecue and his book Firefood.",
+      "Ed's forecast: around 2.5 metres at the top of Hakuba before December and over 80cm in Verbier, but off-piste cover is still early-season thin.",
+      "Listener Henry Jackson argues the McTaki is close to Rob Kingwill's Sato flip; Ed says it is a different rotation and deserves its own name."
+    ],
+    "chapters": [
+      {
+        "t": "0:00",
+        "title": "Movie season: Fast Forward and more"
+      },
+      {
+        "t": "8:15",
+        "title": "Christian Stevenson (DJ BBQ) interview"
+      },
+      {
+        "t": "32:08",
+        "title": "Mountain Misdemeanours with DJ BBQ"
+      },
+      {
+        "t": "36:16",
+        "title": "Big Eddie's snow forecast"
+      },
+      {
+        "t": "42:36",
+        "title": "Controversy Corner: the McTaki"
+      },
+      {
+        "t": "46:50",
+        "title": "The commentary booth"
+      }
+    ],
+    "speakers": {
+      "SPEAKER_00": "Ed Leigh",
+      "SPEAKER_03": "Tim Warwood",
+      "SPEAKER_01": "Christian Stevenson"
+    },
+    "forecast": true
+  },
+  "5": {
+    "summary": "Ed and Tim tear into the AI-generated Head & Shoulders snowboard advert that broke the laws of physics and was pulled, then get the real action from the Airdrenaline Big Air in Innsbruck with commentator Laura Wallner. They announce a Snow Globe trip to LAAX with Heidi, and freestyle judge Tori Beattie talks about breaking her back, coaching Anna Segal to Sochi and how a neurodivergent brain helps her judge.",
+    "guests": [
+      "tori-beattie",
+      "laura-wallner"
+    ],
+    "topics": [
+      "AI in advertising: the Head & Shoulders advert",
+      "Airdrenaline Big Air, Innsbruck",
+      "Snow Globe trip to LAAX",
+      "Tori Beattie on freestyle judging",
+      "Snow forecast",
+      "Gear Science: Mountain Hardwear Warp Factor"
+    ],
+    "takeaways": [
+      "An AI-generated Head & Shoulders snowboard advert was widely mocked and pulled.",
+      "Innsbruck's Big Air World Cup tried a new finals format of two jumps, which Ed says puts consistency ahead of progression.",
+      "Cody LaPlante won the men's event in Innsbruck after being dropped from the US team.",
+      "Snow Globe is taking listeners to LAAX from 21 to 25 March, organised with Heidi.",
+      "Tori Beattie argues judging should reflect the sport back to athletes rather than steer it."
+    ],
+    "chapters": [
+      {
+        "t": "0:00",
+        "title": "The Head & Shoulders AI advert"
+      },
+      {
+        "t": "2:40",
+        "title": "Airdrenaline Big Air review with Laura Wallner"
+      },
+      {
+        "t": "13:21",
+        "title": "Announcing the Snow Globe trip to LAAX"
+      },
+      {
+        "t": "15:56",
+        "title": "Tori Beattie interview"
+      },
+      {
+        "t": "42:20",
+        "title": "Mountain Misdemeanours with Tori Beattie"
+      },
+      {
+        "t": "45:16",
+        "title": "Ed's snow forecast"
+      },
+      {
+        "t": "49:50",
+        "title": "Best of the internet"
+      },
+      {
+        "t": "56:39",
+        "title": "Gear Science: Mountain Hardwear Warp Factor"
+      },
+      {
+        "t": "59:01",
+        "title": "The commentary booth"
+      }
+    ],
+    "quotes": [
+      {
+        "t": "0:54",
+        "speaker": "Tim Warwood",
+        "text": "Do not get involved in a lovely core sport by using AI to replace the athletes and filmmakers."
+      },
+      {
+        "t": "15:56",
+        "speaker": "Tori Beattie",
+        "text": "I went about 110 feet to my head and broke my back."
+      }
+    ],
+    "forecast": true
+  },
+  "6": {
+    "summary": "The Beijing Big Air World Cup was a crash-fest, and FIS judges Adam Begg and Tori Beattie explain why: the new two-run final format, brought in without asking the judges' advisory group, has pushed riders to swing for the fences instead of playing safe. Plus a new Clip of the Week, the Snow Globe trip to LAAX, Ed's forecast with a surprise dump in Turkey, and a review of the Salomon Dancehaul.",
+    "guests": [
+      "adam-begg",
+      "tori-beattie"
+    ],
+    "topics": [
+      "Beijing Big Air World Cup",
+      "The two-run Big Air final format",
+      "FIS judging",
+      "Clip of the Week",
+      "Snow Globe trip to LAAX",
+      "Snow forecast",
+      "Gear Science: Salomon Dancehaul"
+    ],
+    "takeaways": [
+      "Judges Adam Begg and Tori Beattie reviewed the Beijing Big Air World Cup from Secret Garden in China.",
+      "The two-run final format was introduced without consulting the judges' advisory group, and it has produced more crashes, not more cautious riding.",
+      "In the women's snowboard final, only the podium landed two jumps.",
+      "Snow Globe's trip to LAAX runs from 21 to 25 March, organised with Heidi.",
+      "Ed and Tim rate the Salomon Dancehaul as a versatile, affordable all-mountain board."
+    ],
+    "chapters": [
+      {
+        "t": "0:00",
+        "title": "Coming up"
+      },
+      {
+        "t": "0:56",
+        "title": "Beijing Big Air breakdown with judges Adam Begg and Tori Beattie"
+      },
+      {
+        "t": "16:04",
+        "title": "Clip of the Week"
+      },
+      {
+        "t": "22:44",
+        "title": "The Snow Globe trip to LAAX"
+      },
+      {
+        "t": "25:16",
+        "title": "Ed's snow forecast"
+      },
+      {
+        "t": "29:30",
+        "title": "Gear Science: Salomon Dancehaul"
+      }
+    ],
+    "quotes": [
+      {
+        "t": "0:31",
+        "speaker": "Tori Beattie",
+        "text": "Our fears about people being conservative have just been blown out the water. They're swinging for the fences."
+      }
+    ],
+    "forecast": true
+  },
+  "7": {
+    "summary": "Tim reports from Absolut Park in Flachau on Jib King 2026, a 20-minute rail jam judged on each rider's best four tricks plus overall impression, and makes the case for the format. Ed's forecast has Europe and Scandinavia dumping and Japan's Honshu washed out by rain. FIS judge Tori Beattie reviews the Secret Garden halfpipe World Cup, where Hunter Hess returned to the podium, and Madison Blackley explains why clean riding won at the Breckenridge Slopestyle Grand Prix.",
+    "guests": [
+      "tori-beattie",
+      "madison-blackley"
+    ],
+    "topics": [
+      "Jib King 2026",
+      "Rail jam contest formats",
+      "Snow forecast",
+      "Gear Science: Wolf merino base layers",
+      "Secret Garden halfpipe World Cup",
+      "Breckenridge Slopestyle Grand Prix",
+      "FIS and format criticism"
+    ],
+    "takeaways": [
+      "Jib King 2026 at Absolut Park was a 20-minute jam scored on each rider's best four rail tricks plus an overall impression score.",
+      "Tyler Nichols-Stubbington and Anna Rauchman won the ski titles; Celine Lakata and Moritz Amsüss won snowboard.",
+      "Ed's forecast: Europe and Scandinavia are dumping, Honshu in Japan is washed out, the US East Coast is poor and the Rockies are strong.",
+      "At the Secret Garden halfpipe World Cup, Hunter Hess finished third, which Tori Beattie called an Olympic redemption moment.",
+      "Madison Blackley says the tight Breckenridge slopestyle course rewarded clean execution; Øyvind Kirkhus was the only rider to score above 80."
+    ],
+    "chapters": [
+      {
+        "t": "0:00",
+        "title": "Coming up, and Tim's lost board bag"
+      },
+      {
+        "t": "1:33",
+        "title": "Jib King 2026 at Absolut Park"
+      },
+      {
+        "t": "9:07",
+        "title": "Big Eddie's snow forecast"
+      },
+      {
+        "t": "14:14",
+        "title": "Gear Science: Wolf merino base layers"
+      },
+      {
+        "t": "19:55",
+        "title": "Tori Beattie on the Secret Garden halfpipe World Cup"
+      },
+      {
+        "t": "30:13",
+        "title": "FIS and criticism of contest formats"
+      },
+      {
+        "t": "31:17",
+        "title": "Madison Blackley on the Breckenridge Slopestyle Grand Prix"
+      },
+      {
+        "t": "42:19",
+        "title": "Todd Richards and the judges"
+      }
+    ],
+    "quotes": [
+      {
+        "t": "5:38",
+        "speaker": "Tim Warwood",
+        "text": "I think it's a brilliant format. The action is absolutely relentless."
+      }
+    ],
+    "forecast": true
+  }
+}

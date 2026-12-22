@@ -1,0 +1,13 @@
+{
+  "_help": "Patreon membership. snowglobe.world is the address said on the show for joining, so the join button sits in the header on every page and near the top of the home page; the benefits page is at /members/. 'pitch' is the wording used on the show. 'tiers' is for listing membership levels, each as { name, price, benefits: [...] }; leave it empty to show the single free membership.",
+  "url": "https://www.patreon.com/cw/SnowGlobePodcast",
+  "pitch": "Sign up to get behind the scenes clips, snow forecasts to your inbox, tickets to exclusive events as well as extended interviews, and chat with fellow Snow Globers.",
+  "benefits": [
+    { "title": "Behind the scenes clips", "text": "What goes on around the show, from the studio and beyond." },
+    { "title": "Snow forecasts to your inbox", "text": "Ed's snow forecast, sent straight to you." },
+    { "title": "Tickets to exclusive events", "text": "Get in to Snow Globe events that are only for members." },
+    { "title": "Extended interviews", "text": "The longer versions of the show's interviews." },
+    { "title": "Chat with fellow Snow Globers", "text": "Talk snow with everyone else who loves the show." }
+  ],
+  "tiers": []
+}

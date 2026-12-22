@@ -1,0 +1,35 @@
+{
+  "siteUrl": "https://snowglobe.world",
+  "siteName": "Ed & Tim's Snow Globe",
+  "shortName": "Snow Globe",
+  "tagline": "The weekly ski and snowboard show from Ed Leigh and Tim Warwood",
+  "description": "Ed & Tim's Snow Globe is a weekly ski and snowboard show and podcast hosted by Ed Leigh and Tim Warwood, the BBC Ski Sunday presenters and Winter Olympics commentators. Every Wednesday: news, your clips in the commentary box, the weekend snow forecast and an interview with a big name from the mountains.",
+  "language": "en-GB",
+  "releaseDay": "Wednesday",
+  "contactEmail": "edandtim@snowglobe.world",
+  "publisher": { "name": "Snow Globe LLP", "producer": "Rethink Audio", "producerUrl": "https://www.rethinkaudio.com" },
+  "feeds": {
+    "podcastRss": "https://rss.buzzsprout.com/2658796.rss",
+    "youtubeChannelId": "UCySImrahDthjO8FgzaikaEQ"
+  },
+  "platforms": [
+    { "id": "youtube", "label": "YouTube", "url": "https://www.youtube.com/@SnowGlobePodcast?sub_confirmation=1", "colour": "#FF0000", "short": "/youtube" },
+    { "id": "apple", "label": "Apple Podcasts", "url": "https://podcasts.apple.com/gb/podcast/id6824638664", "colour": "#872EC4", "short": "/apple" },
+    { "id": "spotify", "label": "Spotify", "url": "https://open.spotify.com/show/6rYhNa6YKP58rUmXY7a4Di", "colour": "#1DB954", "short": "/spotify" },
+    { "id": "patreon", "label": "Patreon (free)", "url": "https://www.patreon.com/cw/SnowGlobePodcast", "colour": "#141518", "short": "/patreon" },
+    { "id": "rss", "label": "RSS feed", "url": "https://rss.buzzsprout.com/2658796.rss", "colour": "#F26522", "short": "/rss" }
+  ],
+  "social": [
+    { "label": "Instagram", "url": "https://www.instagram.com/snowglobepodcast" },
+    { "label": "TikTok", "url": "https://www.tiktok.com/@snowglobepod" },
+    { "label": "Facebook", "url": "https://www.facebook.com/1253562557850194" },
+    { "label": "iHeart", "url": "https://www.iheart.com/podcast/347965828/" }
+  ],
+  "appleAppId": "6824638664",
+  "partners": [
+    { "name": "Heidi", "role": "Show partner, ski holidays", "url": "https://www.heidi.com/" },
+    { "name": "Snow-Forecast.com", "role": "Snow forecast data", "url": "https://www.snow-forecast.com/" },
+    { "name": "Intersport Rent", "role": "Ski and snowboard hire", "url": "https://www.intersportrent.com/en" },
+    { "name": "The Snowboard Asylum", "role": "Snowboard and ski gear", "url": "https://www.snowboard-asylum.com/" }
+  ]
+}

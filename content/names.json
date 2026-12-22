@@ -1,0 +1,27 @@
+{
+  "_help": "Fixes for people names that come from machine transcripts (Slate and Atlas). fix: wrong -> right. drop: names too garbled to publish; they are left out of pages and structured data until someone confirms them.",
+  "fix": {
+    "Stale Sandbech": "Ståle Sandbech",
+    "Oywind Kirkaus": "Øyvind Kirkhus",
+    "Nick Gepper": "Nick Goepper",
+    "Ruki Harano": "Ruka Hirano",
+    "Ryuse Yamada": "Ryusei Yamada",
+    "Mari Ficada": "Mari Fukada",
+    "Kokomo Morasi": "Kokomo Murase",
+    "Melissa Peppercamp": "Melissa Peppkamp",
+    "David Hablutzel": "David Habluetzel"
+  },
+  "drop": [
+    "Cam Finnmelville Ives",
+    "Lae Devlay",
+    "Hannes Langez",
+    "Dorian Begsy",
+    "Janina Valtz",
+    "Jerome Foam",
+    "Volle Nivell",
+    "Matei Svansa",
+    "Sam Cooch",
+    "Paddy Gendall",
+    "Luke Harold"
+  ]
+}

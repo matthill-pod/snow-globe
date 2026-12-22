@@ -1,0 +1,266 @@
+/* Ed & Tim's Snow Globe: built to the Snow Globe design system (Wonky Design Co guidelines)
+   VOICE   the show's register on the hero and episode art, the business register for the reading parts
+   IDEA    flush, square colour blocks like the guidelines' pages: no rounded corners, no shadows, no gradients
+   PICTURE the main podcast cover (chairlift at sunset) as the hero; the commentary booth for the hosts
+   COLOUR  Slate Blue dominant, Snow ground, Sunset as one accent per layout, Shalimar highlight on Slate Blue only
+   TYPE    Montserrat throughout (Ascoli has no web licence yet); headings 700 to 800, sentence case
+   RULES   never Sunset, Shadow or Shalimar text on Snow; text on Sunset is slate-ink; Sunset text on Slate Blue 24px+ only */
+:root {
+  color-scheme: light;
+  --slate-blue: #4E5978; --slate-ink: #353D52; --shadow: #9AA6AF; --shalimar: #FFFFBC; --snow: #FFFFFF;
+  --sunset: #FF9770; --slate-20: #DCDEE4; --slate-40: #B8BDC9; --shadow-20: #EBEDEF; --sunset-60: #FFC1A9;
+  --ink: var(--slate-ink); --muted: #5A6274; --line: var(--slate-20);
+  --max: 1240px; --s1: 8px; --s2: 16px; --s3: 32px; --s4: 64px;
+}
+* { box-sizing: border-box; min-width: 0; border-radius: 0 }
+html { scroll-padding-top: 84px; -webkit-text-size-adjust: 100% }
+body { margin: 0; background: var(--snow); color: var(--ink); font: 400 17px/1.6 Montserrat, system-ui, -apple-system, "Segoe UI", sans-serif; overflow-x: clip }
+img { max-width: 100%; display: block }
+a { color: var(--slate-blue); text-decoration-color: var(--sunset); text-decoration-thickness: 2px; text-underline-offset: 3px }
+a:hover { color: var(--slate-ink) }
+h1, h2, h3 { font-weight: 800; line-height: 1.08; text-wrap: balance; margin: 0 0 .5em; color: var(--slate-blue) }
+h1 { font-size: clamp(34px, 4.6vw, 54px) } h2 { font-size: clamp(24px, 3vw, 34px) } h3 { font-size: 19px; line-height: 1.25 }
+p { margin: 0 0 1em; max-width: 70ch }
+button { font: inherit }
+:focus-visible { outline: 3px solid var(--sunset); outline-offset: 2px }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important } }
+
+.skip { position: absolute; left: -999px; top: 8px; background: var(--shalimar); color: var(--slate-ink); padding: 10px 14px; z-index: 99 }
+.skip:focus { left: 8px }
+.band { padding: clamp(32px, 5vw, var(--s4)) max(5vw, 16px) }
+.band > * { max-width: var(--max); margin-inline: auto }
+.band-x { padding-inline: max(5vw, 16px); max-width: calc(var(--max) + 10vw); margin-inline: auto }
+.kicker { font-weight: 700; font-size: 14px; color: var(--shalimar); margin: 0 0 12px }
+.kicker.dark { color: var(--slate-blue) }
+.lede { font-size: clamp(18px, 1.6vw, 20px); line-height: 1.55 }
+.note { color: var(--muted); font-size: 14px }
+
+/* Nav: Slate Blue bar, white inline logo */
+.nav { position: sticky; top: 0; z-index: 20; display: flex; gap: 16px; align-items: center; justify-content: space-between; flex-wrap: wrap; padding: 10px max(5vw, 16px); background: var(--slate-blue) }
+.brand img { width: 176px; height: auto }
+.nav nav { display: flex; gap: 2px; flex-wrap: wrap }
+.nav nav a { color: var(--snow); text-decoration: none; font-weight: 600; font-size: 15px; padding: 10px 12px; min-height: 44px; display: inline-flex; align-items: center }
+.nav nav a:hover { background: var(--slate-ink) }
+.nav nav a.cta { background: var(--sunset); color: var(--slate-ink); font-weight: 700 }
+
+/* Hero: the main podcast cover, text in a flush block on the left third */
+.hero { display: grid; grid-template-columns: minmax(320px, 34%) minmax(0, 1fr); background: var(--slate-blue) }
+.hero-img { order: 2; width: 100%; height: clamp(420px, 70vh, 680px); object-fit: cover; object-position: 38% 50% }
+.hero-txt { order: 1; align-self: center; color: var(--snow); padding: var(--s3) max(3vw, 24px) var(--s3) max(5vw, 16px) }
+.hero-txt h1 { color: var(--snow); font-size: clamp(32px, 3.6vw, 52px) }
+.hero-txt .lede { color: var(--snow); font-size: 17px; margin-bottom: 22px }
+@media (max-width: 900px) { .hero { grid-template-columns: 1fr } .hero-img { order: 0; height: auto; aspect-ratio: 16 / 9 } .hero-txt { order: 1 } }
+
+/* Platform buttons: square blocks with platform colour mark */
+.pfs { display: flex; flex-wrap: wrap; gap: var(--s1) }
+.pf { --pf: #333; display: inline-flex; align-items: center; gap: 9px; min-height: 48px; padding: 10px 16px 10px 12px; background: var(--snow); color: var(--slate-ink); text-decoration: none; font-weight: 700; font-size: 15px; border-left: 5px solid var(--pf) }
+.pf svg { width: 22px; height: 22px; color: var(--pf); flex: none }
+.pf:hover { background: var(--shalimar); color: var(--slate-ink) }
+.pf.sm { min-height: 44px; font-size: 14px; background: var(--shadow-20) }
+.pf.big { min-height: 64px; font-size: 18px; padding: 14px 24px 14px 18px; background: var(--shadow-20); border-left-width: 8px } .pf.big svg { width: 30px; height: 30px }
+
+/* Latest episode */
+.latest { background: var(--shadow-20) }
+.latest-in { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: clamp(20px, 3vw, 44px); align-items: center }
+.latest h2 a { color: inherit; text-decoration: none } .latest h2 a:hover { text-decoration: underline; text-decoration-color: var(--sunset) }
+@media (max-width: 860px) { .latest-in { grid-template-columns: 1fr } }
+.btn { display: inline-flex; align-items: center; min-height: 48px; padding: 12px 20px; background: var(--slate-blue); color: var(--snow); font-weight: 700; text-decoration: none }
+.btn:hover { background: var(--slate-ink); color: var(--snow) }
+
+/* Video: lite YouTube embed */
+.yt { position: relative; display: block; aspect-ratio: 16 / 9; overflow: hidden; background: var(--slate-blue) url(../images/cover-hero-1080.jpg) 40% 50% / cover no-repeat }
+.yt::before { content: "Watch on YouTube"; position: absolute; left: 0; bottom: 0; padding: 10px 14px; background: var(--slate-ink); color: var(--snow); font-weight: 700; font-size: 14px; z-index: 1 }
+.yt img, .yt iframe { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border: 0 }
+.yt-play { position: absolute; left: 50%; top: 50%; width: 88px; height: 88px; margin: -44px 0 0 -44px; background: var(--sunset); z-index: 1 }
+.yt-play::after { content: ""; position: absolute; left: 34px; top: 26px; border-left: 26px solid var(--slate-ink); border-top: 18px solid transparent; border-bottom: 18px solid transparent }
+.yt:hover .yt-play { background: var(--shalimar) }
+.yt-play.sm { width: 48px; height: 48px; margin: -24px 0 0 -24px } .yt-play.sm::after { left: 18px; top: 13px; border-left-width: 15px; border-top-width: 11px; border-bottom-width: 11px }
+.yt-none .yt-chan { position: absolute; inset: 0; color: var(--snow); text-decoration: none; display: flex; align-items: flex-end; padding: 18px; font-weight: 700 }
+.yt-short { aspect-ratio: 9 / 16; max-width: 320px; margin-inline: auto }
+.audio { margin-top: var(--s2) } .audio .lbl { margin: 0 0 6px; font-weight: 700; font-size: 14px } .audio audio { width: 100%; height: 44px }
+
+/* Episode art: 4:5 like the show's thumbnails. Slate block with the globe until artwork loads over it */
+.art { position: relative; aspect-ratio: 4 / 5; overflow: hidden; background: var(--slate-blue); color: var(--snow); display: grid; place-items: center }
+.art-g { position: absolute; width: 58%; opacity: .14 }
+.art-n { position: relative; font-weight: 800; font-size: clamp(56px, 8vw, 96px); line-height: 1; color: var(--shalimar) }
+.art-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover }
+.art-n.t { font-size: clamp(26px, 3vw, 34px) }
+.art-xl { position: absolute; inset: 0; aspect-ratio: auto }
+
+/* Episode cards */
+.sec-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; margin-bottom: 20px } .sec-head h2 { margin: 0 } .sec-head a { font-weight: 700 }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); gap: var(--s3) var(--s2) }
+.card a { color: inherit; text-decoration: none; display: block }
+.card .meta { margin: 12px 0 4px; font-size: 14px; color: var(--muted); font-weight: 600 }
+.card h3 { margin: 0 0 4px; font-size: 17px } .card a:hover h3 { text-decoration: underline; text-decoration-color: var(--sunset); text-decoration-thickness: 2px }
+.card .guests { margin: 0; font-size: 14px; color: var(--muted) }
+
+/* Clips */
+.clips { background: var(--slate-ink); color: var(--snow) } .clips h2 { color: var(--snow) } .clips .sec-head a { color: var(--shalimar) }
+.rail { display: flex; gap: var(--s2); overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px }
+.rail .clip { flex: 0 0 min(260px, 72vw); scroll-snap-align: start; color: var(--snow) }
+.clip { display: flex; flex-direction: column; gap: 8px; text-decoration: none; color: inherit; font-weight: 600; font-size: 15px; line-height: 1.35 }
+.clip-img { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: var(--slate-blue) url(../images/icon-globe.png) center / 34% no-repeat }
+.clip-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover }
+.clip:hover .clip-t { text-decoration: underline; text-decoration-color: var(--sunset) }
+.tag { align-self: flex-start; font-size: 12px; font-weight: 700; padding: 3px 9px; background: var(--shalimar); color: var(--slate-ink) }
+.clip-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 210px), 1fr)); gap: 20px }
+
+/* Format */
+.format { background: var(--slate-blue); color: var(--snow) } .format h2 { color: var(--snow) }
+.segs { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 0; margin: 0 }
+.segs li { padding: 22px; border-top: 4px solid var(--sunset); background: var(--slate-ink) }
+.segs li:nth-child(even) { background: #434C66 }
+.segs h3 { color: var(--shalimar) } .segs p { margin: 0; color: var(--snow); font-size: 16px }
+
+/* Hosts: commentary booth photo beside the bios, flush */
+.hosts { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); background: var(--shadow-20) }
+.hosts-img { width: 100%; height: 100%; object-fit: cover; min-height: 320px }
+.hosts-txt { padding: clamp(28px, 4vw, var(--s4)) max(5vw, 24px) }
+.host { display: block; padding: 16px 0; border-top: 2px solid var(--slate-20); color: inherit; text-decoration: none; font-size: 16px }
+.host b { display: block; font-size: 20px; color: var(--slate-blue); margin-bottom: 4px } .host:hover b { text-decoration: underline; text-decoration-color: var(--sunset) }
+@media (max-width: 860px) { .hosts { grid-template-columns: 1fr } .hosts-img { min-height: 0; aspect-ratio: 16 / 9 } }
+
+/* Send a clip: Sunset block, slate-ink text */
+.send { background: var(--sunset); color: var(--slate-ink); display: flex; gap: 24px; align-items: center; justify-content: space-between; flex-wrap: wrap }
+.send > * { margin: 0 } .send h2 { color: var(--slate-ink) } .send a { color: var(--slate-ink); text-decoration-color: var(--slate-ink) }
+.send .pf { background: var(--slate-ink); color: var(--snow); border-left-color: var(--snow) } .send .pf svg { color: var(--snow) }
+
+/* Page heads */
+.page-head { background: var(--slate-blue); color: var(--snow) } .page-head h1 { color: var(--snow) } .page-head .lede { color: var(--snow) } .page-head a { color: var(--shalimar); text-decoration-color: var(--shalimar) }
+.crumbs { font-size: 14px; color: var(--muted); padding-block: 14px } .crumbs a { color: inherit }
+
+/* Episode page */
+.ep-top { display: grid; grid-template-columns: minmax(0, 1fr) 240px; gap: var(--s3); align-items: end }
+.ep-top .art { width: 240px } @media (max-width: 760px) { .ep-top { grid-template-columns: 1fr } .ep-top .art { display: none } }
+.ep-head { padding-top: 8px } .ep-head h1 { font-size: clamp(30px, 4.2vw, 50px); max-width: 22ch }
+.summary { font-size: clamp(18px, 1.7vw, 21px); line-height: 1.55; max-width: 62ch }
+.ep-media { margin-block: 8px 28px } .ep-media .yt, .ep-media .audio, .ep-media .pfs { max-width: 1100px } .ep-media .pfs { margin-top: 18px }
+.follow { margin-top: 14px; font-size: 15px; color: var(--muted) }
+.ep-body { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: clamp(24px, 4vw, 64px); padding-bottom: 40px }
+@media (max-width: 900px) { .ep-body { grid-template-columns: 1fr } }
+.ep-main section { margin-bottom: 40px }
+.tags { list-style: none; padding: 0; margin: 0 0 32px; display: flex; flex-wrap: wrap; gap: 6px } .tags li { padding: 6px 12px; background: var(--slate-20); color: var(--slate-ink); font-size: 14px; font-weight: 600 }
+.topics { padding-left: 1.2em } .topics li { margin-bottom: 8px } .topics li::marker { color: var(--sunset) }
+.quotes blockquote { margin: 0 0 var(--s2); padding: 20px 24px; background: var(--slate-blue); color: var(--snow); border-left: 8px solid var(--sunset) }
+.quotes blockquote p { font-size: 20px; font-weight: 600; line-height: 1.4; margin-bottom: 8px } .quotes footer { font-size: 14px; color: var(--shalimar) }
+.quotes footer button { background: none; border: 0; color: inherit; text-decoration: underline; cursor: pointer; padding: 0 }
+.chapters { list-style: none; padding: 0; margin: 0 } .chapters li { display: flex; gap: 14px; align-items: baseline; padding: 6px 0; border-bottom: 1px solid var(--line) }
+.chapters button, .tx button { flex: none; width: 72px; text-align: center; min-height: 36px; padding: 4px 10px; border: 0; background: var(--slate-20); color: var(--slate-ink); font-weight: 700; font-variant-numeric: tabular-nums; cursor: pointer }
+.chapters button:hover, .tx button:hover { background: var(--sunset); color: var(--slate-ink) }
+.notes { font-size: 16px } .notes p { max-width: 68ch }
+.faq details { border-bottom: 1px solid var(--line); padding: 12px 0 } .faq summary { font-weight: 700; cursor: pointer; min-height: 32px; color: var(--slate-blue) } .faq details p { margin: 10px 0 0 }
+.transcript summary { font-weight: 700; cursor: pointer; padding: 12px 16px; background: var(--shadow-20) }
+.tx { margin-top: var(--s2); font-size: 16px } .tx p { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 4px 10px; max-width: 78ch } .tx p b { grid-column: 2; display: block; font-size: 14px; color: var(--slate-blue) } .tx p > button { grid-row: span 2; align-self: start }
+.ep-side h2 { font-size: 17px; margin: 26px 0 10px } .ep-side h2:first-child { margin-top: 0 }
+.guest { display: block; padding: 12px 14px; background: var(--shadow-20); color: inherit; text-decoration: none; margin-bottom: 6px; border-left: 4px solid var(--slate-blue) }
+.guest b { display: block; color: var(--slate-blue) } .guest span { font-size: 14px; color: var(--muted) } .guest:hover { border-left-color: var(--sunset) }
+.mentions { font-size: 15px; color: var(--muted) }
+.pager { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s2); padding-block: 24px 56px; border-top: 1px solid var(--line) }
+.pager a { color: inherit; text-decoration: none; font-weight: 700; padding: 16px; background: var(--shadow-20) } .pager a:hover { background: var(--slate-20) } .pager .older { text-align: right }
+.pager small { display: block; color: var(--muted); font-weight: 600 }
+.guest-list { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 6px }
+.guest-list a { display: block; padding: 14px 16px; background: var(--shadow-20); color: inherit; text-decoration: none; font-size: 15px; border-left: 4px solid var(--slate-blue) } .guest-list b { display: block; font-size: 17px; color: var(--slate-blue) }
+code { background: var(--shadow-20); padding: 2px 6px; font-size: 14px }
+
+/* Footer */
+.foot { background: var(--slate-blue); color: var(--snow); padding: 48px max(5vw, 16px) 28px; font-size: 15px }
+.foot-in { max-width: var(--max); margin: 0 auto; display: grid; grid-template-columns: 1.4fr repeat(3, 1fr); gap: 32px }
+@media (max-width: 860px) { .foot-in { grid-template-columns: 1fr 1fr } }
+@media (max-width: 520px) { .foot-in { grid-template-columns: 1fr } }
+.foot a { color: var(--snow); text-decoration-color: var(--sunset) } .foot ul { list-style: none; padding: 0; margin: 0 } .foot li { margin-bottom: 8px } .foot small { color: var(--slate-20) }
+.foot-title img { width: 170px; height: auto; margin-bottom: 8px }
+.foot-h { font-weight: 700; color: var(--shalimar) }
+.foot-legal { max-width: var(--max); margin: 32px auto 0; padding-top: 20px; border-top: 1px solid rgba(255,255,255,.2); font-size: 13px; color: var(--slate-20) }
+
+/* Ed's Snow Forecast: artwork from the Snow Globe thumbnail maker (Ed and the crystal ball on a weather chart).
+   The picture keeps its own proportions so the logo stays in the clear sky at top right, off Ed's arm. */
+.fc-art, .fc-hero { position: relative; background: #2490C0; overflow: hidden }
+.fc-img { width: 100%; height: auto; aspect-ratio: 3629 / 2078 }
+.fc-logo { position: absolute; right: 3%; top: 6%; width: 33%; height: auto }
+.fc-band { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); background: var(--slate-blue); color: var(--snow) }
+.fc-txt { align-self: center; padding: var(--s3) max(5vw, 24px) var(--s3) var(--s3) }
+.fc-txt h2 { color: var(--snow) } .fc-txt .lede { color: var(--snow); font-size: 18px }
+.fc-latest { font-size: 15px; color: var(--slate-20) } .fc-txt .fc-latest a { color: var(--shalimar); text-decoration-color: var(--shalimar) }
+.btn.sun { background: var(--sunset); color: var(--slate-ink) } .btn.sun:hover { background: var(--shalimar); color: var(--slate-ink) }
+.btn.ghost { background: transparent; color: var(--snow); box-shadow: inset 0 0 0 2px var(--snow) } .btn.ghost:hover { background: var(--slate-ink); color: var(--snow) }
+.fc-intro-in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); align-items: start }
+.fc-now { padding: 14px 18px; background: var(--shadow-20); border-left: 6px solid var(--sunset); max-width: 60ch }
+.fc-intro .fc-latest { color: var(--muted); margin-top: 10px }
+@media (max-width: 900px) { .fc-band, .fc-intro-in { grid-template-columns: 1fr } .fc-txt { padding: var(--s3) max(5vw, 16px) } }
+
+/* Segment cards: the show's own lettering for its branded segments */
+.segs li { display: flex; flex-direction: column; align-items: flex-start }
+.segs li.has-logo img { height: 64px; width: auto; max-width: 100%; object-fit: contain; object-position: left bottom; margin-bottom: 14px }
+.segs li.has-logo img { margin-top: 36px }
+.segs li.seg-forecast img { height: 100px; margin-top: 0 }
+@media (min-width: 700px) { .segs { grid-template-columns: repeat(2, 1fr) } }
+@media (min-width: 1000px) { .segs { grid-template-columns: repeat(3, 1fr) } }
+.segs li:nth-child(even) { background: var(--slate-ink) }
+.segs li:nth-child(2), .segs li:nth-child(4), .segs li:nth-child(6) { background: #434C66 }
+@media (min-width: 1000px) { .segs li:nth-child(n) { background: var(--slate-ink) } .segs li:nth-child(2), .segs li:nth-child(4), .segs li:nth-child(6) { background: #434C66 } }
+.segs .seg-link { margin-top: auto; padding-top: 14px; color: var(--snow); font-weight: 700; font-size: 15px; text-decoration: underline; text-underline-offset: 3px }
+.segs li.has-logo h3 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0) }
+
+/* Forecast videos fall back to the forecast artwork while YouTube's thumbnail loads (or if it cannot) */
+.clip.is-fc .clip-img, .yt.is-fc { background: #2490C0 url(../images/forecast/clear-960.jpg) 22% 30% / cover no-repeat }
+
+/* Features menu: a drop-down that works without JavaScript */
+.nav details.menu { position: relative }
+.nav details.menu summary { list-style: none; cursor: pointer; color: var(--snow); font-weight: 600; font-size: 15px; padding: 10px 12px; min-height: 44px; display: inline-flex; align-items: center; gap: 6px }
+.nav details.menu summary::-webkit-details-marker { display: none }
+.nav details.menu summary::after { content: ""; width: 0; height: 0; border: 5px solid transparent; border-top-color: currentColor; margin-top: 5px }
+.nav details.menu[open] summary, .nav details.menu summary:hover { background: var(--slate-ink) }
+.nav .menu-list { position: absolute; top: 100%; left: 0; z-index: 30; min-width: 240px; display: flex; flex-direction: column; background: var(--slate-ink); border-top: 4px solid var(--sunset) }
+.nav .menu-list a { padding: 12px 16px }
+@media (max-width: 700px) { .nav .menu-list { position: fixed; left: 0; right: 0; top: auto } }
+
+/* Feature cards link to their pages */
+.segs li > a { display: flex; flex-direction: column; align-items: flex-start; height: 100%; padding: 22px; margin: -22px; color: inherit; text-decoration: none }
+.segs li > a:hover .seg-link { color: var(--shalimar) }
+.segs li.seg-forecast img { height: 64px; margin-top: 36px }
+
+/* Episode art now uses the 16:9 YouTube thumbnail */
+.art { aspect-ratio: 16 / 9 }
+.art-n { font-size: clamp(40px, 5vw, 64px) }
+
+/* Feature pages */
+.feat-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; align-items: center; padding: 56px max(5vw, 16px); background: var(--slate-ink); color: var(--snow); border-bottom: 4px solid var(--sunset) }
+.feat-head h1 { margin: 0 } .feat-head h1 img { width: 100%; max-width: 560px; height: auto; display: block }
+.feat-head .lede { color: var(--snow) } .feat-head p { color: var(--snow) }
+@media (max-width: 760px) { .feat-head { grid-template-columns: 1fr; gap: 20px; padding: 36px 16px } .feat-head h1 img { max-width: 340px } }
+.moments { list-style: none; padding: 0; margin: 0; display: grid; gap: 2px }
+.moments li { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 20px; align-items: center; padding: 14px 0; border-top: 1px solid rgba(78, 89, 120, .25) }
+.moments .m-art { display: block } .moments h3 { margin: 4px 0 8px; font-size: 19px } .moments h3 a { color: inherit }
+.moments .m-play { font-weight: 700; font-size: 15px }
+@media (max-width: 600px) { .moments li { grid-template-columns: 120px minmax(0, 1fr); gap: 12px } .moments h3 { font-size: 16px } }
+.feat-more { background: var(--slate-blue) } .feat-more h2 { color: var(--snow) }
+
+/* Snow forecast list: the headline of each forecast leads, with a small thumbnail */
+.fc-list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); gap: 2px }
+.fc-list a { display: grid; grid-template-columns: 64px minmax(0, 1fr) 120px; gap: 16px; align-items: center; padding: 12px; background: var(--slate-ink); color: var(--snow); text-decoration: none; min-height: 92px }
+.fc-list li:nth-child(4n+2) a, .fc-list li:nth-child(4n+3) a { background: #434C66 }
+.fc-list a:hover .fc-t { color: var(--shalimar) }
+.fc-list time { display: flex; flex-direction: column; align-items: center; justify-content: center; width: 64px; height: 64px; background: var(--sunset); color: var(--slate-ink); font-size: 13px; font-weight: 700; text-transform: uppercase }
+.fc-list time b { font-size: 24px; line-height: 1 }
+.fc-t { font-weight: 700; font-size: 17px; line-height: 1.3 }
+.fc-th { display: block; aspect-ratio: 16 / 9; overflow: hidden; background: var(--slate-blue) } .fc-th img { width: 100%; height: 100%; object-fit: cover; display: block }
+@media (max-width: 500px) { .fc-list a { grid-template-columns: 56px minmax(0, 1fr) } .fc-th { display: none } }
+
+/* Patreon: join band (Sunset block, slate text), benefits, header button */
+.btn.dark { background: var(--slate-ink); color: var(--snow) } .btn.dark:hover { background: var(--slate-blue); color: var(--snow) }
+.btn.big { font-size: 18px; padding: 18px 28px }
+.join { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 40px; padding: 36px max(5vw, 16px); background: var(--sunset); color: var(--slate-ink) }
+.join > div { max-width: 760px } .join h1, .join h2 { color: var(--slate-ink); margin: 4px 0 8px } .join p { color: var(--slate-ink); margin: 0 }
+.join .kicker.dark { color: var(--slate-ink) }
+.join-top { padding-top: 64px; padding-bottom: 64px }
+.perks { list-style: none; padding: 0; margin: 0 0 24px; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 210px), 1fr)); gap: 2px }
+.perks li { background: var(--slate-ink); color: var(--snow); padding: 22px; min-height: 170px }
+.perks li:nth-child(even) { background: #434C66 }
+.perks h3 { color: var(--snow); margin: 14px 0 6px; font-size: 18px } .perks p { color: var(--snow); margin: 0; font-size: 15px }
+.perk-n { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; background: var(--sunset); color: var(--slate-ink); font-weight: 800 }
+.members .sec-head h2 { margin: 0 }
+.nav .cta .wide { display: inline }
+@media (max-width: 900px) { .nav .cta .wide { display: none } }
+.tiers { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 2px } .tier { background: var(--mist, #EEF0F3); padding: 22px }

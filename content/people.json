@@ -1,0 +1,102 @@
+{
+  "_help": "Hosts and guests. Each guest gets an entity page at /people/<slug>/ listing every episode they appear in. Add sameAs links (Wikipedia, Instagram, official site) so search engines and AI answer engines can connect the page to the right person.",
+  "ed-leigh": {
+    "name": "Ed Leigh",
+    "role": "host",
+    "jobTitle": "Presenter and commentator",
+    "bio": "Ed Leigh co-hosts Snow Globe. He presented BBC Ski Sunday and commentates on snowboard and freeski at the Winter Olympics for the BBC. On Snow Globe he also delivers the weekly snow forecast.",
+    "sameAs": []
+  },
+  "tim-warwood": {
+    "name": "Tim Warwood",
+    "role": "host",
+    "jobTitle": "Presenter and commentator",
+    "bio": "Tim Warwood co-hosts Snow Globe. He presented BBC Ski Sunday alongside Ed and is one half of the BBC's Winter Olympics snowboard and freeski commentary team.",
+    "sameAs": []
+  },
+  "hunter-hess": {
+    "name": "Hunter Hess",
+    "role": "guest",
+    "jobTitle": "Freeskier, Team USA",
+    "bio": "Hunter Hess is a Team USA halfpipe skier. On Snow Globe's first episode he told the full story of the press-conference remark before the Milano Cortina Olympics that led to a backlash, and of the Real Loser Project that followed.",
+    "sameAs": []
+  },
+  "paddy-graham": {
+    "name": "Paddy Graham",
+    "role": "guest",
+    "jobTitle": "Freeskier, Legs of Steel",
+    "bio": "Paddy Graham stars in We Can't Not, the Legs of Steel ski film directed by Adam Gendal. Ed spoke to him on the red carpet at the UK premiere at BFI Southbank.",
+    "sameAs": []
+  },
+  "bear-grylls": {
+    "name": "Bear Grylls",
+    "role": "guest",
+    "jobTitle": "Adventurer and broadcaster",
+    "bio": "Bear Grylls is an adventurer and broadcaster. On Snow Globe, at his home, he talked about the skydiving accident that broke three vertebrae, survival TV and his friendships in the Verbier freeride scene.",
+    "sameAs": []
+  },
+  "janina-kuzma": {
+    "name": "Janina Kuzma",
+    "role": "guest",
+    "jobTitle": "Freeskier and ski guide",
+    "bio": "Janina Kuzma is a New Zealand freeskier who has competed at the X Games and the Olympics and now works as a heli-ski guide. On Snow Globe she talked about going from freeride to halfpipe, skiing without an ACL, and how athletes' contracts once treated pregnancy.",
+    "sameAs": []
+  },
+  "christian-stevenson": {
+    "name": "Christian Stevenson (DJ BBQ)",
+    "role": "guest",
+    "jobTitle": "Broadcaster and snowboard commentator",
+    "bio": "Christian Stevenson, better known as DJ BBQ, made the Colorado snowboard film Blindside and directed music videos before moving into barbecue; his book is Firefood. He told Ed and Tim his story on Snow Globe's late-career special.",
+    "sameAs": []
+  },
+  "tori-beattie": {
+    "name": "Tori Beattie",
+    "role": "guest",
+    "jobTitle": "Freestyle judge and coach",
+    "bio": "Tori Beattie is a former pro skier, coach and FIS freestyle judge. She is a regular voice on Snow Globe, on judging, the Beijing Big Air World Cup and the Secret Garden halfpipe World Cup, and how a neurodivergent brain helps her judge.",
+    "sameAs": []
+  },
+  "laura-wallner": {
+    "name": "Laura Wallner",
+    "role": "guest",
+    "jobTitle": "Freeskier, commentator and judge",
+    "bio": "Laura Wallner is a recently retired pro freeskier who now commentates and judges. She reviewed the Airdrenaline Big Air in Innsbruck for Snow Globe.",
+    "sameAs": []
+  },
+  "billy-morgan": {
+    "name": "Billy Morgan",
+    "role": "guest",
+    "jobTitle": "Snowboarder",
+    "bio": "British snowboarder Billy Morgan spoke to Ed on the red carpet at the UK premiere of We Can't Not.",
+    "sameAs": []
+  },
+  "dan-milner": {
+    "name": "Dan Milner",
+    "role": "guest",
+    "jobTitle": "Photographer",
+    "bio": "Photographer Dan Milner spoke to Ed on the red carpet at the UK premiere of We Can't Not.",
+    "sameAs": []
+  },
+  "john-overity": {
+    "name": "John Overity",
+    "role": "guest",
+    "jobTitle": "Cinematographer",
+    "bio": "Cinematographer John Overity spoke to Ed on the red carpet at the UK premiere of We Can't Not.",
+    "sameAs": [],
+    "_check": "Spelling taken from Slate and Atlas transcripts; confirm."
+  },
+  "adam-begg": {
+    "name": "Adam Begg",
+    "role": "guest",
+    "jobTitle": "FIS snowboard judge",
+    "bio": "Adam Begg is an FIS snowboard judge. With Tori Beattie he broke down the Beijing Big Air World Cup and the new two-run final format for Snow Globe.",
+    "sameAs": []
+  },
+  "madison-blackley": {
+    "name": "Madison Blackley",
+    "role": "guest",
+    "jobTitle": "Snowboarder and judge",
+    "bio": "Madison Blackley is a snowboarder who rides in Natural Selection and is qualifying as a judge. She judged the Breckenridge Slopestyle Grand Prix and explained the results on Snow Globe.",
+    "sameAs": []
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "snowglobe-world",
+  "version": "1.0.0",
+  "description": "Auto-updating website for Ed & Tim's Snow Globe",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node scripts/build.mjs --fixtures",
+    "preview": "node scripts/build.mjs --fixtures --preview"
+  },
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "fast-xml-parser": "^4.5.7"
+  },
+  "type": "module",
+  "private": true
+}

@@ -1,0 +1,6 @@
+{
+  "_help": "Sets the background of Ed's Snow Forecast hero on the home page and the snow forecast page. outlook: snow, sun, rain or clear (the four backgrounds from the Snow Globe thumbnail maker). Change it when the week's headline changes.",
+  "outlook": "snow",
+  "line": "Europe and Scandinavia are dumping and the Rockies are strong, while rain has washed out Honshu in Japan and the US East Coast is struggling.",
+  "asOf": "2026-12-16"
+}

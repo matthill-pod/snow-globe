@@ -1,0 +1,593 @@
+{
+ "_source": "Slate (Podcast Discovery), refreshed 22 Dec 2026. Keyed by Buzzsprout guid. Clip kind: cutdown = horizontal excerpt, short = vertical Short, forecast = snow forecast cutdown, forecast-short = snow forecast Short. Refresh by asking Claude to re-pull from Slate; new uploads between refreshes are still picked up from the YouTube feed.",
+ "channelClips": [
+  {
+   "id": "qtA3mHaXzcw",
+   "title": "Backflips bring out the best and worst in parents...",
+   "published": "2026-10-27",
+   "views": 1836,
+   "kind": "short"
+  },
+  {
+   "id": "eoo1HIEfBJ4",
+   "title": "When Rugby League meets skiing...",
+   "published": "2026-11-03",
+   "views": 1746,
+   "kind": "short"
+  },
+  {
+   "id": "4SU0-_tKqFA",
+   "title": "Welcome to the World British Amateur Ski Cross World Finals? 👖",
+   "published": "2026-10-21",
+   "views": 699,
+   "kind": "short"
+  },
+  {
+   "id": "FYVdANKQG5k",
+   "title": "How to make a backcountry backflip look easy 👀",
+   "published": "2026-10-23",
+   "views": 613,
+   "kind": "short"
+  }
+ ],
+ "episodes": {
+  "Buzzsprout-20214233": {
+   "slateId": 2927606,
+   "applePodcastsEpisodeId": null,
+   "spotifyEpisodeId": "0aUgRWUIRH9TipybeglJap",
+   "youtubeId": "UGtkUIhggwM",
+   "guests": [
+    "Tori Beattie",
+    "Laura Wallner"
+   ],
+   "mentioned": [
+    "Jenny Jones",
+    "Chris Southwell",
+    "Eli Bouchard",
+    "Mackenzie Haney",
+    "Cody LaPlante",
+    "Mathilde Gremaud",
+    "Megan Oldham",
+    "Jasper Tjader",
+    "Miro Tabanelli",
+    "Anna Segal",
+    "Michelle Parker",
+    "Grete Eliassen",
+    "Jerome Foam",
+    "Leo Landro",
+    "Rene Rinnekangas",
+    "Nathan Wang",
+    "Bruce Wells",
+    "Craig Kelly",
+    "Garry Kasparov"
+   ],
+   "sponsors": [
+    "Heidi",
+    "The Snowboard Asylum",
+    "Mountain Hardware",
+    "Salomon",
+    "Patreon"
+   ],
+   "clips": [
+    {
+     "id": "yIISTWfApzE",
+     "title": "It turns out being neurodivergent comes in pretty handy for ski competition judging 😏",
+     "published": "2026-12-03",
+     "views": 1120,
+     "kind": "short"
+    },
+    {
+     "id": "ovIwjGuovyA",
+     "title": "We're kicking off December with an abundance of snow! 🌨️",
+     "published": "2026-12-03",
+     "views": 80,
+     "kind": "forecast-short"
+    },
+    {
+     "id": "REDQ18ZNe2o",
+     "title": "The Secret Snow Indicator (+ Where It’s Dumping Right Now!) | 2 Week Snow Forecast Dec 9 2026",
+     "published": "2026-12-09",
+     "views": 950,
+     "kind": "forecast"
+    },
+    {
+     "id": "BfVC7eVIDAA",
+     "title": "\"I'd never felt forces like that\" The 100kph crash set in motion a career in judging | Tori Beattie",
+     "published": "2026-12-07",
+     "views": 575,
+     "kind": "cutdown"
+    },
+    {
+     "id": "WN2QxgXv5ww",
+     "title": "When the instructor pulls out the teapot 🫖",
+     "published": "2026-12-06",
+     "views": 2105,
+     "kind": "short"
+    },
+    {
+     "id": "3ezFRqxB2mQ",
+     "title": "\"They felt this landing in Hades\" 🏂",
+     "published": "2026-12-04",
+     "views": 1397,
+     "kind": "short"
+    },
+    {
+     "id": "XJ8adEQ_9KQ",
+     "title": "It turns out Turkey is good for something else around Christmas time.... Snow fall!! ❄️",
+     "published": "2026-12-08",
+     "views": 443,
+     "kind": "forecast-short"
+    }
+   ]
+  },
+  "Buzzsprout-20181100": {
+   "slateId": 2833807,
+   "applePodcastsEpisodeId": "1000804041030",
+   "spotifyEpisodeId": "6dXFVQusu6pJEzn0IVlsLB",
+   "youtubeId": "Cg2OFQSyUFI",
+   "guests": [
+    "Christian Stevenson"
+   ],
+   "mentioned": [
+    "Kylie Minogue",
+    "Finn Bilous",
+    "David Bowie",
+    "Jamie Oliver",
+    "Todd Richards",
+    "Blaise Rosenthal",
+    "Henry Jackson",
+    "Rob Kingwill",
+    "Chad Otterstrom",
+    "Kevin Jones",
+    "Tanner Hall",
+    "Jay Kay",
+    "Robbie Williams",
+    "Gwen Stefani",
+    "William Orbit",
+    "Volle Nivell",
+    "Blake Moller",
+    "Elliot Neve"
+   ],
+   "sponsors": [
+    "Snow-Forecast.com",
+    "Heidi",
+    "Intersport Rent"
+   ],
+   "clips": [
+    {
+     "id": "4EqRnFXYrh4",
+     "title": "\"You cost me £10k!\" Why Jay Kay's manager blamed DJ BBQ for a snowboard accident",
+     "published": "2026-11-27",
+     "views": 2311,
+     "kind": "cutdown"
+    },
+    {
+     "id": "ddPDiQZIaGY",
+     "title": "2.5m in Hakuba before December?! | Snow Forecast",
+     "published": "2026-11-26",
+     "views": 980,
+     "kind": "forecast"
+    },
+    {
+     "id": "9UUWWKgTIT0",
+     "title": "When you cost Jamiroquai’s manager $10k on a film shoot 😳",
+     "published": "2026-12-02",
+     "views": 1732,
+     "kind": "short"
+    },
+    {
+     "id": "TPdTqjRDyik",
+     "title": "Some snowboarders make it look like they were born standing sideways... 🏂",
+     "published": "2026-11-28",
+     "views": 1718,
+     "kind": "short"
+    },
+    {
+     "id": "v2auTy1Q7mM",
+     "title": "When you cost Jamiroquai’s manager $10k on a film shoot 😳",
+     "published": "2026-12-02",
+     "views": 1459,
+     "kind": "short"
+    },
+    {
+     "id": "-0qreY4WHBs",
+     "title": "We might have a pro skiier in the making! ⛷️",
+     "published": "2026-11-29",
+     "views": 406,
+     "kind": "short"
+    },
+    {
+     "id": "u8QRXrwGGg0",
+     "title": "We're kicking off December with an abundance of snow! 🌨️",
+     "published": "2026-12-01",
+     "views": 387,
+     "kind": "forecast-short"
+    }
+   ]
+  },
+  "Buzzsprout-20146111": {
+   "slateId": 2739718,
+   "applePodcastsEpisodeId": "1000802770921",
+   "spotifyEpisodeId": "5gBNB8kxUNHlzNM3N413SV",
+   "youtubeId": "6oO-Iq5CLPA",
+   "guests": [
+    "Janina Kuzma"
+   ],
+   "mentioned": [
+    "Chaeun Lee",
+    "Mike McGill",
+    "Ollie Peart",
+    "Bear Grylls",
+    "John Overity",
+    "Cam Melville Ives",
+    "Hiroto Ogiwara",
+    "Jonas Hassler",
+    "Rocco Jameson",
+    "Eli Bouchard",
+    "Kimmy Fasani",
+    "Donna Carpenter",
+    "Marie-France Roy",
+    "Cassie Sharpe",
+    "Tom Wilmot",
+    "Pete Legnavsky",
+    "Ed Blomfield",
+    "Dave Hatchett",
+    "Ariana Tricomi",
+    "Dave Goddard",
+    "Ewan Wallace"
+   ],
+   "sponsors": [
+    "Heidi",
+    "Snow-Forecast.com",
+    "Intersport Rent"
+   ],
+   "clips": [
+    {
+     "id": "xIcVpdF72uI",
+     "title": "Sometimes it takes a stuntman to turn tarmac into a black run 😈",
+     "published": "2026-11-22",
+     "views": 1707,
+     "kind": "short"
+    },
+    {
+     "id": "BMyDb8u1Vso",
+     "title": "The best backflips need the best ramps. ⛷️",
+     "published": "2026-11-21",
+     "views": 1487,
+     "kind": "short"
+    },
+    {
+     "id": "9L5vYaNK-fc",
+     "title": "Imagine entering a ski competition underage and launching off a huge cliff onto rocks",
+     "published": "2026-11-23",
+     "views": 1361,
+     "kind": "short"
+    },
+    {
+     "id": "viQN4WQiTQ4",
+     "title": "How to make a tiny jump look BIG 🎿",
+     "published": "2026-11-23",
+     "views": 1266,
+     "kind": "short"
+    },
+    {
+     "id": "uirrE29uqfs",
+     "title": "Snow League NZ men's snowboard highlights",
+     "published": "2026-11-22",
+     "views": 1026,
+     "kind": "cutdown"
+    },
+    {
+     "id": "0BY2kP1FAl0",
+     "title": "Snow League NZ men's freeski highlights",
+     "published": "2026-11-22",
+     "views": 391,
+     "kind": "cutdown"
+    },
+    {
+     "id": "98LU_mBEluo",
+     "title": "Women's freeski | Snow League NZ highlights",
+     "published": "2026-11-22",
+     "views": 322,
+     "kind": "cutdown"
+    },
+    {
+     "id": "Axug0Gu-b_s",
+     "title": "Snow League NZ women's snowboard highlights",
+     "published": "2026-11-22",
+     "views": 301,
+     "kind": "cutdown"
+    },
+    {
+     "id": "UyGBneItr9o",
+     "title": "It's time for your weekly snow forecast update! 🌨️",
+     "published": "2026-11-25",
+     "views": 271,
+     "kind": "forecast-short"
+    }
+   ]
+  },
+  "Buzzsprout-20110838": {
+   "slateId": 2645733,
+   "applePodcastsEpisodeId": "1000801282430",
+   "spotifyEpisodeId": "5XN7LlcjJ0NuhPBr7sjc1Q",
+   "youtubeId": "NDEjDnZy6Rs",
+   "guests": [
+    "Bear Grylls"
+   ],
+   "mentioned": [
+    "Wayne Rooney",
+    "Jenny Jones",
+    "Hunter Hess",
+    "Finn Bilous",
+    "John Overity",
+    "Craig Murray",
+    "Jesse Grylls",
+    "Shara Grylls",
+    "Chris Southwell",
+    "Bobby Vaughan Jones",
+    "Daisy Beard Moore"
+   ],
+   "sponsors": [
+    "Heidi",
+    "The Snowboard Asylum",
+    "Snow-Forecast.com"
+   ],
+   "clips": [
+    {
+     "id": "wxrrhvUEggM",
+     "title": "Is this the only board you'll ever need? The Salomon Assassin",
+     "published": "2026-11-13",
+     "views": 2447,
+     "kind": "cutdown"
+    },
+    {
+     "id": "OG0AiYalYfQ",
+     "title": "This is where it is snowing right now - Ed Leigh with the latest snow forecast",
+     "published": "2026-11-18",
+     "views": 2152,
+     "kind": "forecast"
+    },
+    {
+     "id": "_99HbaCynE4",
+     "title": "Can we go riding yet? Ed has the latest early season forecast",
+     "published": "2026-11-12",
+     "views": 1150,
+     "kind": "forecast"
+    },
+    {
+     "id": "H5mRhTov0Fw",
+     "title": "“The canopy ripped. I had to rebuild my life” - Bear Grylls on the jump that almost paralysed him",
+     "published": "2026-11-13",
+     "views": 515,
+     "kind": "cutdown"
+    },
+    {
+     "id": "8k0onpjRjeg",
+     "title": "Where we're going we don't need snow...⛷️",
+     "published": "2026-11-15",
+     "views": 2183,
+     "kind": "short"
+    },
+    {
+     "id": "m_T1hl_9pxo",
+     "title": "This is as wrong as a backflip can go.",
+     "published": "2026-11-16",
+     "views": 1529,
+     "kind": "short"
+    },
+    {
+     "id": "GcAKZ26CBzQ",
+     "title": "CUT THE MUSIC! 🎵 We've got a dry slope send!",
+     "published": "2026-11-13",
+     "views": 1320,
+     "kind": "short"
+    },
+    {
+     "id": "cKJ8kh8wSc4",
+     "title": "Looks like glaciers may be the ones to go for 👀",
+     "published": "2026-11-12",
+     "views": 398,
+     "kind": "forecast-short"
+    },
+    {
+     "id": "PfmXr823MRE",
+     "title": "New Zealand is taking the top spot on the snowfall leaderboards! 🇳🇿",
+     "published": "2026-11-18",
+     "views": 326,
+     "kind": "forecast-short"
+    }
+   ]
+  },
+  "Buzzsprout-20072940": {
+   "slateId": 2551866,
+   "applePodcastsEpisodeId": "1000799828196",
+   "spotifyEpisodeId": "6tUGf11qoYbxGldzw1pAjj",
+   "youtubeId": "41-BGif4yfw",
+   "guests": [
+    "Hunter Hess",
+    "Paddy Graham",
+    "Billy Morgan",
+    "John Overity",
+    "Dan Milner"
+   ],
+   "mentioned": [
+    "Donald Trump",
+    "Ben Stiller",
+    "Sean Bean",
+    "Jake Paul",
+    "Bear Grylls",
+    "Adam Gendal",
+    "Eileen Gu",
+    "Brett Favre",
+    "Marcus Eder",
+    "Finn Bilous",
+    "Tom Ritsch",
+    "Kai Peterson",
+    "Martin Brundle",
+    "Lindsey Vonn",
+    "Shaun White",
+    "Abby Winterberg"
+   ],
+   "sponsors": [
+    "Heidi",
+    "Snow-Forecast.com"
+   ],
+   "clips": [
+    {
+     "id": "aapb58oRkvk",
+     "title": "Will El Niño bring snow to Europe, Japan and North America this winter?",
+     "published": "2026-11-06",
+     "views": 6662,
+     "kind": "forecast"
+    },
+    {
+     "id": "02p8u70I37g",
+     "title": "Hunter Hess on his Olympic drama with Donald Trump",
+     "published": "2026-11-04",
+     "views": 890,
+     "kind": "cutdown"
+    },
+    {
+     "id": "psfYrF5OJ-8",
+     "title": "Never underestimate the power of forward lean.",
+     "published": "2026-11-10",
+     "views": 1999,
+     "kind": "short"
+    },
+    {
+     "id": "XASAI0x0KLU",
+     "title": "A slam that tears a hole in the space time continuum. 🤔",
+     "published": "2026-11-11",
+     "views": 1397,
+     "kind": "short"
+    },
+    {
+     "id": "_02yPXo6S6o",
+     "title": "It's time to start looking at the snow forecast for your upcoming winter holidays!",
+     "published": "2026-11-06",
+     "views": 500,
+     "kind": "forecast-short"
+    },
+    {
+     "id": "4pwRVS4wMv8",
+     "title": "That time Donald Trump turned the internet against Olympian freestyle skier Hunter Hess.",
+     "published": "2026-11-05",
+     "views": 386,
+     "kind": "short"
+    }
+   ]
+  },
+  "Buzzsprout-19986095": {
+   "slateId": 2375982,
+   "applePodcastsEpisodeId": "1000797143779",
+   "spotifyEpisodeId": "4Ek4dgvTB4N6wlSqfhQE85",
+   "youtubeId": "PELFtKkaq54",
+   "guests": [],
+   "mentioned": [],
+   "sponsors": [
+    "Patreon"
+   ],
+   "clips": []
+  },
+  "Buzzsprout-20248960": {
+   "slateId": 3022620,
+   "applePodcastsEpisodeId": "1000806603963",
+   "spotifyEpisodeId": "693Szb5rdAug9dzOJRllQF",
+   "youtubeId": "dqxPFg_pHdI",
+   "guests": [
+    "Adam Begg",
+    "Tori Beattie"
+   ],
+   "sponsors": [
+    "Heidi",
+    "The Snowboard Asylum",
+    "LAAX",
+    "Patreon"
+   ],
+   "mentioned": [
+    "Finn Bilous",
+    "Craig Murray",
+    "Hiroto Ogiwara",
+    "Todd Richards",
+    "Mathilde Gremaud",
+    "Matei Svansa",
+    "Luke Harold",
+    "Cooper Breen",
+    "Reed Smith",
+    "Mia Brooks",
+    "Paddy Gendall",
+    "Sam Cooch",
+    "Logan Pehota",
+    "Manon Loschi",
+    "Janelle Yip",
+    "Marcus Goguen",
+    "Ben Richards",
+    "Connor Addis"
+   ],
+   "clips": [
+    {
+     "id": "3Oaxnnr4NhA",
+     "title": "The Devil Is In The Freezing Level | 2 Week Snow Forecast, Dec 15 2026",
+     "published": "2026-12-16",
+     "views": 1380,
+     "kind": "forecast"
+    }
+   ]
+  },
+  "Buzzsprout-20284698": {
+   "slateId": 3115335,
+   "applePodcastsEpisodeId": null,
+   "spotifyEpisodeId": "2hJpgMnPOwGmBtAOxl73JG",
+   "youtubeId": "GZYPar-3Gg8",
+   "guests": [
+    "Tori Beattie",
+    "Madison Blackley"
+   ],
+   "sponsors": [
+    "Heidi",
+    "The Snowboard Asylum",
+    "Wolf",
+    "Snow-Forecast.com"
+   ],
+   "mentioned": [
+    "Hunter Hess",
+    "Eileen Gu",
+    "Cam Melville Ives",
+    "Jonas Hassler",
+    "Todd Richards",
+    "Tyler Nichols-Stubbington",
+    "Anna Rauchman",
+    "Celine Lakata",
+    "Moritz Amsüss",
+    "Mia Langridge",
+    "Janina Valtz",
+    "Lae Devlay",
+    "Hannes Langez",
+    "Dima Luchkin",
+    "Leon Goetel",
+    "Marcus Vinter",
+    "Louis Resch",
+    "Patty Zhou",
+    "Finn Melville Ives",
+    "Scotty James",
+    "David Hablutzel",
+    "Ruki Harano",
+    "Ryuse Yamada",
+    "Amy Fraser",
+    "Zoe Atkin",
+    "Mari Ficada",
+    "Kokomo Morasi",
+    "Melissa Peppercamp",
+    "Oywind Kirkaus",
+    "Ian Mattioli",
+    "Mark McMorris",
+    "Red Gerard",
+    "Stale Sandbech",
+    "Dorian Begsy",
+    "Nick Gepper"
+   ],
+   "clips": []
+  }
+ }
+}
