@@ -1,0 +1,92 @@
+# Rebuilds snowglobe.world every hour and whenever the content files change.
+# A new episode on Buzzsprout, a new YouTube upload or a finished transcript
+# appears on the site within the hour with no one touching anything.
+name: Build and deploy
+
+on:
+  schedule:
+    - cron: "17 * * * *"        # hourly, off the top of the hour
+  push:
+    branches: [main]
+  workflow_dispatch: {}          # "Run workflow" button for release nights
+
+permissions:
+  contents: write                # to commit content/slugs.lock.json when a new episode lands
+  deployments: write
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      # Transcripts are cached between runs so each one is downloaded once.
+      - uses: actions/cache@v4
+        with:
+          path: .cache/transcripts
+          key: transcripts-${{ github.run_id }}
+          restore-keys: transcripts-
+
+      - name: Build site from live feeds
+        run: node scripts/build.mjs
+
+      - name: Lock any new episode URLs
+        run: |
+          if ! git diff --quiet content/slugs.lock.json; then
+            git config user.name "snowglobe-bot"
+            git config user.email "bot@snowglobe.world"
+            git commit -m "Lock URL for new episode" content/slugs.lock.json
+            git push
+          fi
+
+      # Cloudflare's free plan allows 500 deploys a month, fewer than one an hour,
+      # so only deploy when the built site is different from the last deploy.
+      - name: Fingerprint the built site
+        id: fp
+        run: echo "hash=$(find dist -type f ! -name build.json -print0 | sort -z | xargs -0 sha256sum | cut -d' ' -f1 | sha256sum | cut -c1-20)" >> "$GITHUB_OUTPUT"
+
+      - name: Check whether this exact site was already deployed
+        id: seen
+        uses: actions/cache@v4
+        with:
+          path: .deployed
+          key: deployed-${{ steps.fp.outputs.hash }}
+
+      - name: Note this version
+        if: steps.seen.outputs.cache-hit != 'true'
+        run: mkdir -p .deployed && echo "${{ steps.fp.outputs.hash }}" > .deployed/hash
+
+      # First run only: creates the Cloudflare Pages project. Later runs skip this harmlessly.
+      - name: Create the Cloudflare Pages project if it doesn't exist
+        if: steps.seen.outputs.cache-hit != 'true'
+        continue-on-error: true
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages project create snowglobe-world --production-branch=main
+
+      - name: Deploy to Cloudflare Pages
+        if: steps.seen.outputs.cache-hit != 'true'
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy dist --project-name=snowglobe-world --branch=main
+
+      - name: Tell search engines what changed (IndexNow)
+        if: steps.seen.outputs.cache-hit != 'true' && env.INDEXNOW_KEY != ''
+        run: node scripts/indexnow.mjs
