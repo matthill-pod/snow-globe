@@ -90,7 +90,8 @@ export const epLinks = (cfg, ep) => [ep.youtubeId && `https://www.youtube.com/wa
 export const clipNode = (cfg, c, pageUrl) => ({ '@type': 'VideoObject', '@id': `${pageUrl}#v-${c.id}`, name: c.title.replace(/\s*[\u{1F300}-\u{1FAFF}\u2600-\u27BF]+/gu, '').trim(), description: `${c.title} From ${cfg.siteName} with Ed Leigh and Tim Warwood.`,
   thumbnailUrl: `https://i.ytimg.com/vi/${c.id}/hqdefault.jpg`, uploadDate: new Date(c.published).toISOString(), embedUrl: `https://www.youtube.com/embed/${c.id}`, contentUrl: `https://www.youtube.com/watch?v=${c.id}` });
 
-export const clipCard = (c, h) => `<a class="clip${/short/.test(c.kind) ? ' is-short' : ''}${/forecast/.test(c.kind) ? ' is-fc' : ''}" href="https://www.youtube.com/watch?v=${c.id}" rel="noopener"><span class="clip-img"><img src="${ytThumb(c.id, h)}" alt="" loading="lazy" onerror="this.remove()"><span class="yt-play sm" aria-hidden="true"></span></span><span class="clip-t">${esc(c.title)}</span>${/forecast/.test(c.kind) ? '<span class="tag">Snow forecast</span>' : ''}</a>`;
+const vidAttrs = (id, short, start) => `data-yt="${id}"${short ? ' data-short' : ''}${start ? ` data-start="${Math.floor(start)}"` : ''}`;
+export const clipCard = (c, h) => `<a class="clip${/short/.test(c.kind) ? ' is-short' : ''}${/forecast/.test(c.kind) ? ' is-fc' : ''}" href="https://www.youtube.com/watch?v=${c.id}" rel="noopener" ${vidAttrs(c.id, /short/.test(c.kind))}><span class="clip-img"><img src="${ytThumb(c.id, h)}" alt="" loading="lazy" onerror="this.remove()"><span class="yt-play sm" aria-hidden="true"></span></span><span class="clip-t">${esc(c.title)}</span>${/forecast/.test(c.kind) ? '<span class="tag">Snow forecast</span>' : ''}</a>`;
 
 export function layout(cfg, h, { title, description, path, image, graph = [], body, type = 'website', preview, noindex }) {
   const url = `${cfg.siteUrl}/${path}`;
@@ -173,19 +174,24 @@ function card(ep, podcast, h) {
 
 // Features: recurring segments from content/features.json. Not every feature runs in every show.
 const PLAYLIST = (id) => `https://www.youtube.com/playlist?list=${id}`;
-const segList = (cfg, h) => `<ol class="segs">${(cfg.features || []).map((f) => `<li class="has-logo seg-${f.key}"><a href="${h.href(f.path)}"><img src="${h.root}images/${f.logo[0]}" alt="" width="${f.logo[1]}" height="${f.logo[2]}" loading="lazy"><h3>${esc(f.title)}</h3><p>${esc(f.text)}</p><span class="seg-link">${f.key === 'forecast' ? 'Every forecast' : 'Watch them all'}</span></a></li>`).join('')}</ol>`;
+const segList = (cfg, h) => `<ol class="segs">${(cfg.features || []).map((f) => { const v = cfg.featureLatest?.[f.key]; return `<li class="seg-${f.key}"><a href="${h.href(f.path)}">
+  <span class="seg-logo"><img src="${h.root}images/${f.logo[0]}" alt="" width="${f.logo[1]}" height="${f.logo[2]}" loading="lazy"></span>
+  <span class="seg-txt"><h3>${esc(f.title)}</h3><span class="seg-p">${esc(f.text)}</span><span class="seg-link">${f.key === 'forecast' ? 'Every forecast' : 'Watch them all'}</span></span>
+  ${v ? `<span class="seg-th"><img src="${ytThumb(v, h)}" alt="" loading="lazy" onerror="this.remove()"></span>` : ''}</a></li>`; }).join('')}</ol>`;
 
 // Ed's Snow Forecast: crystal-ball artwork from the Snow Globe thumbnail maker, background set by content/forecast.json
 const fcImg = (cfg, h, cls = 'fc-img') => { const o = cfg.forecast?.outlook || 'snow'; return `<img class="${cls}" src="${h.root}images/forecast/${o}.jpg" srcset="${h.root}images/forecast/${o}-960.jpg 960w, ${h.root}images/forecast/${o}.jpg 1800w" sizes="100vw" width="1800" height="1031" loading="lazy" alt="Ed Leigh staring into a crystal ball in front of a weather chart">`; };
 function forecastBand(cfg, h, latest) {
   if (!latest) return '';
   return `<section class="fc-band" aria-labelledby="fc-h">
-  <div class="fc-art">${fcImg(cfg, h)}<img class="fc-logo" src="${h.root}images/logo-forecast.png" width="720" height="426" alt="Ed's Snow Forecast"></div>
+  <div class="fc-art"><a class="yt auto" href="https://www.youtube.com/watch?v=${latest.id}" rel="noopener" data-id="${latest.id}" data-auto="view" ${vidAttrs(latest.id)} aria-label="Watch ${esc(latest.title)}">
+    <img src="${ytThumb(latest.id, h, 'maxresdefault')}" alt="" loading="lazy" onerror="if(this.dataset.f){this.remove()}else{this.dataset.f=1;this.src='https://i.ytimg.com/vi/${latest.id}/hqdefault.jpg'}"><span class="yt-play" aria-hidden="true"></span><span class="muted-tag" aria-hidden="true">Playing muted · tap for sound</span></a></div>
   <div class="fc-txt">
-    <h2 id="fc-h">Where is it snowing?</h2>
+    <img class="fc-title" src="${h.root}images/logo-forecast-title.png" width="720" height="262" alt="Ed's Snow Forecast">
+    <h2 id="fc-h" class="sr">Where is it snowing?</h2>
     ${cfg.forecast?.line ? `<p class="lede">${esc(cfg.forecast.line)}</p>` : ''}
-    <p class="fc-latest">Latest: <a href="https://www.youtube.com/watch?v=${latest.id}" rel="noopener">${esc(latest.title)}</a> · ${fmtDate(new Date(latest.published))}</p>
-    <div class="pfs"><a class="btn sun" href="https://www.youtube.com/watch?v=${latest.id}" rel="noopener">Watch the latest forecast</a><a class="btn ghost" href="${h.href('snow-forecast/')}">Every forecast</a></div>
+    <p class="fc-latest">Latest: ${esc(latest.title)} · ${fmtDate(new Date(latest.published))}</p>
+    <div class="pfs"><a class="btn sun" href="https://www.youtube.com/watch?v=${latest.id}" rel="noopener" ${vidAttrs(latest.id)}>Watch with sound</a><a class="btn ghost" href="${h.href('snow-forecast/')}">Every forecast</a></div>
   </div>
 </section>`;
 }
@@ -197,18 +203,23 @@ export function homePage(cfg, h, podcast, people, clips, preview) {
   const hosts = ['ed-leigh', 'tim-warwood'];
   const graph = [seriesNode(cfg, podcast), orgNode(cfg), { '@type': 'WebSite', '@id': `${cfg.siteUrl}/#site`, name: cfg.siteName, url: cfg.siteUrl + '/', inLanguage: cfg.language, publisher: { '@id': `${cfg.siteUrl}/#org` } },
     ...hosts.map((s) => personNode(cfg, s, people[s])), { '@type': 'ItemList', name: 'Latest episodes', itemListElement: eps.slice(0, 10).map((e, i) => ({ '@type': 'ListItem', position: i + 1, url: `${cfg.siteUrl}/episodes/${e.slug}/` })) }];
+  const trailer = eps.find((e) => e.type === 'trailer' && e.youtubeId);
+  const fc = clips.find((c) => /forecast/.test(c.kind) && !/short/.test(c.kind));
   const body = `
 <section class="hero">
-  <img class="hero-img" src="${h.root}images/cover-hero.jpg" srcset="${h.root}images/cover-hero-1080.jpg 1080w, ${h.root}images/cover-hero.jpg 1920w" sizes="100vw" width="1920" height="1080" alt="Ed Leigh and Tim Warwood on a chairlift at sunset, with the Snow Globe logo" fetchpriority="high">
+  <div class="hero-media">
+    ${trailer ? `<a class="yt auto hero-yt" href="https://www.youtube.com/watch?v=${trailer.youtubeId}" rel="noopener" data-id="${trailer.youtubeId}" data-auto="loop" ${vidAttrs(trailer.youtubeId)} aria-label="Watch the Snow Globe trailer">` : '<div class="hero-yt">'}
+      <img class="hero-img" src="${h.root}images/cover-hero.jpg" srcset="${h.root}images/cover-hero-1080.jpg 1080w, ${h.root}images/cover-hero.jpg 1920w" sizes="(max-width: 900px) 100vw, 66vw" width="1920" height="1080" alt="Ed Leigh and Tim Warwood on a chairlift at sunset, with the Snow Globe logo" fetchpriority="high">
+    ${trailer ? '<span class="muted-tag" aria-hidden="true">Trailer · tap for sound</span></a>' : '</div>'}
+  </div>
   <div class="hero-txt">
     <p class="kicker">New episode every ${cfg.releaseDay}</p>
     <h1><span class="sr">Ed &amp; Tim's Snow Globe: </span>The weekly ski and snowboard show</h1>
     <p class="lede">From Ed Leigh and Tim Warwood, the voices of BBC Ski Sunday and the Winter Olympics. News, your clips in the Commentary Booth, the snow forecast and the big interview.</p>
-    <div class="pfs">${platformButtons(cfg, ['youtube', 'apple', 'spotify', 'patreon'])}</div>
+    <div class="pfs hero-cta"><a class="btn sun big" href="${esc(cfg.patreon.url)}" rel="noopener">Join free on Patreon</a>${trailer ? `<a class="btn ghost" href="https://www.youtube.com/watch?v=${trailer.youtubeId}" rel="noopener" ${vidAttrs(trailer.youtubeId)}>Watch the trailer</a>` : ''}</div>
+    <div class="pfs small">${platformButtons(cfg, ['youtube', 'apple', 'spotify'])}</div>
   </div>
 </section>
-
-${joinBand(cfg)}
 
 <section class="band latest" aria-labelledby="latest-h">
   <div class="latest-in">
@@ -223,26 +234,27 @@ ${joinBand(cfg)}
   </div>
 </section>
 
+${forecastBand(cfg, h, fc)}
+
 <section class="band" aria-labelledby="eps-h">
-  <div class="sec-head"><h2 id="eps-h">Episodes</h2><a href="${h.href('episodes/')}">All episodes</a></div>
-  <div class="grid">${eps.slice(0, 5).map((e) => card(e, podcast, h)).join('')}</div>
+  <div class="sec-head"><h2 id="eps-h">More episodes</h2><a href="${h.href('episodes/')}">All episodes</a></div>
+  <div class="grid ep-rail">${eps.filter((e) => e !== latest).slice(0, 5).map((e) => card(e, podcast, h)).join('')}</div>
 </section>
 
-${forecastBand(cfg, h, clips.find((c) => /forecast/.test(c.kind)))}
-
 ${clips.length ? `<section class="band clips" aria-labelledby="clips-h"><div class="sec-head"><h2 id="clips-h">Latest clips and forecasts</h2><a href="https://www.youtube.com/@SnowGlobePodcast/shorts" rel="noopener">More on YouTube</a></div>
-  <div class="rail">${clips.slice(0, 10).map((c) => clipCard(c, h)).join('')}</div></section>` : ''}
+  <p class="reel-hint">Swipe for more. Tap a clip to watch with sound.</p>
+  <div class="reel">${clips.filter((c) => c !== fc).slice(0, 12).map((c) => clipCard(c, h)).join('')}</div></section>` : ''}
 
 <section class="band format" aria-labelledby="fmt-h">
   <h2 id="fmt-h">Features</h2>
   ${segList(cfg, h)}
 </section>
 
-${benefitsBand(cfg, h)}
-
 ${hostsBlock(h, people, 'Your hosts')}
 
-${sendClip(cfg, h)}`;
+${sendClip(cfg, h)}
+
+${patreonBand(cfg, h)}`;
   return layout(cfg, h, { title: `${cfg.siteName}: the weekly ski and snowboard show and podcast`, description: cfg.description, path: '', image: `${cfg.siteUrl}/images/cover-hero.jpg`, graph, body, preview });
 }
 
@@ -252,21 +264,23 @@ const hostsBlock = (h, people, title) => `<section class="hosts" aria-labelledby
 </section>`;
 
 const sendClip = (cfg, h) => `<section class="band send" aria-labelledby="send-h">
-  <div><h2 id="send-h">Got a clip? Send it in.</h2><p>Tricks, crashes and stories from the slopes could end up in the Commentary Booth. Email <a href="mailto:${cfg.contactEmail}">${cfg.contactEmail}</a>, and join the free Patreon for behind the scenes clips, extended interviews and event tickets. <a href="${h.href('members/')}">What members get</a>.</p></div>
-  <div class="pfs"><a class="btn dark" href="${esc(cfg.patreon.url)}" rel="noopener">Join free on Patreon</a></div>
+  <div><h2 id="send-h">Got a clip? Send it in.</h2><p>Tricks, crashes and stories from the slopes could end up in the Commentary Booth. Email <a href="mailto:${cfg.contactEmail}">${cfg.contactEmail}</a>.</p></div>
+  <div class="pfs"><a class="btn dark" href="mailto:${cfg.contactEmail}">Send us your clip</a></div>
 </section>`;
 
 // Patreon. snowglobe.world is the address said on the show for joining, so joining is never more than a click away.
-const joinBand = (cfg) => `<section class="join" aria-labelledby="join-h">
-  <div><p class="kicker dark">Free to join</p><h2 id="join-h">Join Snow Globe on Patreon</h2><p>${esc(cfg.patreon.pitch)}</p></div>
-  <a class="btn dark big" href="${esc(cfg.patreon.url)}" rel="noopener">Join free on Patreon</a>
+const patreonBand = (cfg, h, { top = false } = {}) => `<section class="pat${top ? ' pat-top' : ''}" aria-labelledby="pat-h">
+  <div class="pat-txt">
+    <p class="kicker dark">Free to join</p>
+    <${top ? 'h1' : 'h2'} id="pat-h">Join Snow Globe on Patreon</${top ? 'h1' : 'h2'}>
+    <p class="lede">${esc(cfg.patreon.pitch)}</p>
+    <ul class="pat-list">${cfg.patreon.benefits.map((b) => `<li>${esc(b.title)}</li>`).join('')}</ul>
+    <p class="pat-cta"><a class="btn dark big" href="${esc(cfg.patreon.url)}" rel="noopener">Join free on Patreon</a>${top ? '' : `<a class="pat-more" href="${h.href('members/')}">What members get</a>`}</p>
+  </div>
+  <img class="pat-ed" src="${h.root}images/ed-join.webp" width="636" height="900" alt="Ed Leigh pointing both thumbs at himself" loading="lazy">
 </section>`;
 const benefitList = (cfg) => `<ul class="perks">${cfg.patreon.benefits.map((b, i) => `<li><span class="perk-n">${i + 1}</span><h3>${esc(b.title)}</h3><p>${esc(b.text)}</p></li>`).join('')}</ul>`;
-const benefitsBand = (cfg, h) => `<section class="band members" aria-labelledby="members-h">
-  <div class="sec-head"><h2 id="members-h">What you get on Patreon</h2><a href="${h.href('members/')}">More about membership</a></div>
-  ${benefitList(cfg)}
-  <p><a class="btn sun" href="${esc(cfg.patreon.url)}" rel="noopener">Join free on Patreon</a></p>
-</section>`;
+
 
 export function membersPage(cfg, h, preview) {
   const url = `${cfg.siteUrl}/members/`;
@@ -280,10 +294,7 @@ export function membersPage(cfg, h, preview) {
   const graph = [{ '@type': 'WebPage', '@id': url, url, name: `Join Snow Globe on Patreon | ${cfg.siteName}`, description: p.pitch, about: { '@id': `${cfg.siteUrl}/#series` } },
     { '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
     crumbs(cfg, [['Home', ''], ['Members', 'members/']])];
-  const body = `<section class="join join-top">
-  <div><p class="kicker dark">Free to join</p><h1>Join Snow Globe on Patreon</h1><p class="lede">${esc(p.pitch)}</p></div>
-  <a class="btn dark big" href="${esc(p.url)}" rel="noopener">Join free on Patreon</a>
-</section>
+  const body = `${patreonBand(cfg, h, { top: true })}
 <section class="band members"><h2>What members get</h2>${benefitList(cfg)}</section>
 ${p.tiers.length ? `<section class="band"><h2>Membership levels</h2><div class="tiers">${p.tiers.map((t) => `<div class="tier"><h3>${esc(t.name)}</h3><p class="price">${esc(t.price)}</p><ul>${t.benefits.map((b) => `<li>${esc(b)}</li>`).join('')}</ul><a class="btn sun" href="${esc(t.url || p.url)}" rel="noopener">Join</a></div>`).join('')}</div></section>` : ''}
 <section class="band faq"><h2>Questions</h2>${faq.map(([q, a]) => `<details open><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</section>`;
@@ -410,7 +421,8 @@ export function aboutPage(cfg, h, podcast, people, guests, preview) {
   <section class="band faq"><h2>Frequently asked questions</h2>${faq.map((f) => `<details open><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join('')}</section>
   <section class="band"><h2>Partners</h2><ul class="guest-list">${cfg.partners.map((p) => `<li><a href="${esc(p.url)}" rel="sponsored noopener"><b>${esc(p.name)}</b> ${esc(p.role)}</a></li>`).join('')}</ul>
   <p>Snow Globe is made by ${esc(cfg.publisher.name)} and produced by <a href="${cfg.publisher.producerUrl}">${esc(cfg.publisher.producer)}</a>. Press and partnership enquiries: <a href="mailto:${cfg.contactEmail}">${cfg.contactEmail}</a></p></section>
-  ${sendClip(cfg, h)}`;
+  ${sendClip(cfg, h)}
+${patreonBand(cfg, h)}`;
   return layout(cfg, h, { title: `About ${cfg.siteName} | Ed Leigh and Tim Warwood's ski and snowboard show`, description: cfg.description, path: 'about/', image: `${cfg.siteUrl}/images/cover-hero.jpg`, graph, body, preview });
 }
 
@@ -422,7 +434,8 @@ export function listenPage(cfg, h, podcast, preview) {
   return layout(cfg, h, { title: `Watch and listen | ${cfg.siteName}`, description: `Where to watch and listen to ${cfg.siteName}: YouTube, Apple Podcasts, Spotify, Patreon and RSS.`, path: 'listen/', image: `${cfg.siteUrl}/images/cover-hero.jpg`, graph, body, preview });
 }
 
-export function forecastPage(cfg, h, podcast, forecasts, moments, preview) {
+export function forecastPage(cfg, h, podcast, allForecasts, moments, preview) {
+  const forecasts = allForecasts.filter((c) => !/short/.test(c.kind)); // 16:9 forecasts only; the vertical ones live in the clips
   const url = `${cfg.siteUrl}/snow-forecast/`;
   const [latest, ...rest] = forecasts; // newest first
   const faq = [
@@ -441,7 +454,7 @@ export function forecastPage(cfg, h, podcast, forecasts, moments, preview) {
     ${latest ? `<div><a class="yt is-fc${/short/.test(latest.kind) ? ' yt-short' : ''}" href="https://www.youtube.com/watch?v=${latest.id}" data-id="${latest.id}" rel="noopener"><img src="${ytThumb(latest.id, h)}" alt="" onerror="this.remove()"><span class="yt-play" aria-hidden="true"></span></a>
       <p class="fc-latest"><b>Latest forecast, ${fmtDate(new Date(latest.published))}:</b> ${esc(latest.title)}${latest.episodeSlug ? `. <a href="${h.href(`episodes/${latest.episodeSlug}/`)}">From this episode</a>` : ''}</p></div>` : ''}
   </div></section>
-  <section class="band fc-list-band"><h2>Previous forecasts</h2><ol class="fc-list">${rest.map((c) => `<li><a href="https://www.youtube.com/watch?v=${c.id}" rel="noopener">
+  <section class="band fc-list-band"><h2>Previous forecasts</h2><ol class="fc-list">${rest.map((c) => `<li><a href="https://www.youtube.com/watch?v=${c.id}" rel="noopener" ${vidAttrs(c.id)}>
     <time datetime="${c.published}"><b>${new Date(c.published).toLocaleDateString('en-GB', { day: 'numeric', timeZone: 'Europe/London' })}</b>${new Date(c.published).toLocaleDateString('en-GB', { month: 'short', timeZone: 'Europe/London' })}</time>
     <span class="fc-t">${esc(c.title.replace(/\s*[|:-]\s*ed'?s snow forecast.*$/i, '').replace(/\s*#\S+/g, ''))}</span>
     <span class="fc-th${/short/.test(c.kind) ? ' is-short' : ''}"><img src="${ytThumb(c.id, h)}" alt="" loading="lazy" onerror="this.remove()"></span></a></li>`).join('')}</ol></section>
@@ -456,7 +469,7 @@ const momentList = (h, podcast, moments) => `<ol class="moments">${moments.map((
   <a class="m-art" href="${h.href(`episodes/${ep.slug}/`)}" tabindex="-1" aria-hidden="true">${art(ep, podcast, h)}</a>
   <div><p class="meta">${epLabel(ep)} · ${fmtDate(ep.pubDate)}</p>
   <h3><a href="${h.href(`episodes/${ep.slug}/`)}">${esc(ch.title)}</a></h3>
-  ${ep.youtubeId ? `<a class="m-play" href="https://www.youtube.com/watch?v=${ep.youtubeId}&amp;t=${Math.floor(ch.seconds)}s" rel="noopener">Watch from ${stamp(ch.seconds)}</a>` : ''}</div></li>`).join('')}</ol>`;
+  ${ep.youtubeId ? `<a class="m-play" href="https://www.youtube.com/watch?v=${ep.youtubeId}&amp;t=${Math.floor(ch.seconds)}s" rel="noopener" ${vidAttrs(ep.youtubeId, false, ch.seconds)}>Watch from ${stamp(ch.seconds)}</a>` : ''}</div></li>`).join('')}</ol>`;
 
 const featureHead = (h, f, extra = '') => `<section class="feat-head seg-${f.key}">
   <h1><img src="${h.root}images/${f.logo[0]}" width="${f.logo[1]}" height="${f.logo[2]}" alt="${esc(f.title)}"></h1>

@@ -123,6 +123,10 @@ for (const f of cfg.features) {
     return re ? ep.chapters.filter((c) => re.test(c.title)).map((ch) => ({ ep, ch })) : [];
   });
 }
+// Latest video in each feature, for the thumbnails in the Features list. The Cold Open uses the latest episode.
+cfg.featureLatest = Object.fromEntries(cfg.features.map((f) => [f.key, f.chapters === 'first'
+  ? podcast.episodes.find((e) => e.type !== 'trailer' && e.youtubeId)?.youtubeId
+  : (featureVideos[f.key] || []).find((v) => !/short/.test(v.kind))?.id || featureVideos[f.key]?.[0]?.id]));
 const forecasts = [...new Map([...featureVideos.forecast || [], ...allClips.filter((c) => /forecast/.test(c.kind))].map((c) => [c.id, c])).values()]
   .sort((a, b) => new Date(b.published) - new Date(a.published));
 

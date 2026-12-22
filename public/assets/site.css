@@ -109,10 +109,6 @@ button { font: inherit }
 
 /* Format */
 .format { background: var(--slate-blue); color: var(--snow) } .format h2 { color: var(--snow) }
-.segs { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 0; margin: 0 }
-.segs li { padding: 22px; border-top: 4px solid var(--sunset); background: var(--slate-ink) }
-.segs li:nth-child(even) { background: #434C66 }
-.segs h3 { color: var(--shalimar) } .segs p { margin: 0; color: var(--snow); font-size: 16px }
 
 /* Hosts: commentary booth photo beside the bios, flush */
 .hosts { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); background: var(--shadow-20) }
@@ -191,17 +187,6 @@ code { background: var(--shadow-20); padding: 2px 6px; font-size: 14px }
 @media (max-width: 900px) { .fc-band, .fc-intro-in { grid-template-columns: 1fr } .fc-txt { padding: var(--s3) max(5vw, 16px) } }
 
 /* Segment cards: the show's own lettering for its branded segments */
-.segs li { display: flex; flex-direction: column; align-items: flex-start }
-.segs li.has-logo img { height: 64px; width: auto; max-width: 100%; object-fit: contain; object-position: left bottom; margin-bottom: 14px }
-.segs li.has-logo img { margin-top: 36px }
-.segs li.seg-forecast img { height: 100px; margin-top: 0 }
-@media (min-width: 700px) { .segs { grid-template-columns: repeat(2, 1fr) } }
-@media (min-width: 1000px) { .segs { grid-template-columns: repeat(3, 1fr) } }
-.segs li:nth-child(even) { background: var(--slate-ink) }
-.segs li:nth-child(2), .segs li:nth-child(4), .segs li:nth-child(6) { background: #434C66 }
-@media (min-width: 1000px) { .segs li:nth-child(n) { background: var(--slate-ink) } .segs li:nth-child(2), .segs li:nth-child(4), .segs li:nth-child(6) { background: #434C66 } }
-.segs .seg-link { margin-top: auto; padding-top: 14px; color: var(--snow); font-weight: 700; font-size: 15px; text-decoration: underline; text-underline-offset: 3px }
-.segs li.has-logo h3 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0) }
 
 /* Forecast videos fall back to the forecast artwork while YouTube's thumbnail loads (or if it cannot) */
 .clip.is-fc .clip-img, .yt.is-fc { background: #2490C0 url(../images/forecast/clear-960.jpg) 22% 30% / cover no-repeat }
@@ -217,9 +202,6 @@ code { background: var(--shadow-20); padding: 2px 6px; font-size: 14px }
 @media (max-width: 700px) { .nav .menu-list { position: fixed; left: 0; right: 0; top: auto } }
 
 /* Feature cards link to their pages */
-.segs li > a { display: flex; flex-direction: column; align-items: flex-start; height: 100%; padding: 22px; margin: -22px; color: inherit; text-decoration: none }
-.segs li > a:hover .seg-link { color: var(--shalimar) }
-.segs li.seg-forecast img { height: 64px; margin-top: 36px }
 
 /* Episode art now uses the 16:9 YouTube thumbnail */
 .art { aspect-ratio: 16 / 9 }
@@ -264,3 +246,101 @@ code { background: var(--shadow-20); padding: 2px 6px; font-size: 14px }
 .nav .cta .wide { display: inline }
 @media (max-width: 900px) { .nav .cta .wide { display: none } }
 .tiers { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 2px } .tier { background: var(--mist, #EEF0F3); padding: 22px }
+
+
+/* ---------- 22 Dec redesign: motion, pop-up player, compact features, Patreon block ---------- */
+
+/* Hero: the trailer plays muted on the right; the text and the two main actions on the left */
+.hero { grid-template-columns: minmax(320px, 36%) minmax(0, 1fr) }
+.hero-media { order: 2; position: relative; background: var(--slate-ink); display: flex; align-items: center }
+.hero-yt { width: 100%; aspect-ratio: 16 / 9; background: var(--slate-ink) } .hero-yt::before { content: none }
+.hero-yt .hero-img { height: 100%; aspect-ratio: auto; object-position: 50% 50% }
+.hero-txt { order: 1 }
+.hero-cta { margin-bottom: 14px } .hero-cta .btn.ghost { color: var(--snow); border-color: var(--snow) }
+.pfs.small .pf { font-size: 13px; padding: 8px 12px }
+@media (max-width: 900px) { .hero { grid-template-columns: 1fr } .hero-media { order: 0 } }
+
+/* Muted autoplay: the iframe sits over the thumbnail; taps go to the link, which opens the pop-up with sound */
+.auto iframe, .clip-img iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; pointer-events: none; z-index: 2 }
+.muted-tag { position: absolute; right: 0; bottom: 0; z-index: 3; padding: 8px 12px; background: var(--slate-ink); color: var(--snow); font-size: 13px; font-weight: 700; display: none }
+.auto.playing .muted-tag { display: block } .auto.playing .yt-play, .clip-img.playing .yt-play { display: none }
+.yt.auto::before { content: none }
+
+/* Forecast band: the latest 16:9 forecast plays muted when it scrolls into view */
+.fc-band { align-items: center }
+.fc-art { padding: 0 } .fc-art .yt { border-right: 0 }
+.fc-title { width: min(100%, 340px); height: auto; display: block; margin-bottom: 14px }
+.fc-latest { color: var(--snow); opacity: .9 }
+
+/* Episodes: a grid on wide screens, a swipeable row on phones so the forecast isn't pushed down */
+@media (max-width: 700px) {
+  .ep-rail { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 14px; padding-bottom: 8px; margin-right: calc(-1 * max(5vw, 16px)) }
+  .ep-rail .card { flex: 0 0 64vw; scroll-snap-align: start }
+}
+
+/* Clip reel: one big clip at a time, swipe for the next; the one in the middle plays muted */
+.reel-hint { color: var(--snow); opacity: .85; margin: -8px 0 16px; font-size: 15px }
+.reel { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 10px; align-items: flex-start; scrollbar-width: thin }
+.reel .clip { flex: 0 0 auto; width: min(560px, 84vw); scroll-snap-align: center; color: var(--snow) }
+.reel .clip.is-short { width: min(300px, 64vw) }
+.reel .clip.is-short .clip-img { aspect-ratio: 9 / 16 }
+.reel .clip-t { font-size: 16px }
+@media (max-width: 700px) { .reel { margin-right: calc(-1 * max(5vw, 16px)); padding-right: 16px } .reel .clip.is-short { width: 70vw } }
+
+/* Features: compact rows, logo on the left, copy beside it, the latest video for a bit of life */
+.segs { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px }
+.segs li { background: var(--slate-ink) } .segs li:nth-child(4n+2), .segs li:nth-child(4n+3) { background: #434C66 }
+.segs li > a { display: grid; grid-template-columns: 170px minmax(0, 1fr) 150px; gap: 18px; align-items: center; padding: 18px; color: var(--snow); text-decoration: none; min-height: 132px }
+.seg-logo img { width: 100%; height: 76px; object-fit: contain; object-position: left center; display: block }
+.seg-txt h3 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0) }
+.seg-p { display: block; color: var(--snow); font-size: 15px; line-height: 1.45 }
+.seg-link { display: inline-block; margin-top: 8px; font-weight: 700; font-size: 14px; color: var(--shalimar); text-decoration: underline; text-underline-offset: 3px }
+.seg-th { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: var(--slate-blue); border-bottom: 4px solid var(--sunset) }
+.seg-th img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .4s }
+.segs li > a:hover .seg-th img { transform: scale(1.06) } .segs li > a:hover .seg-link { color: var(--sunset) }
+@media (max-width: 1150px) { .segs { grid-template-columns: 1fr } .segs li:nth-child(n) { background: var(--slate-ink) } .segs li:nth-child(even) { background: #434C66 } }
+@media (max-width: 600px) { .segs li > a { grid-template-columns: 112px minmax(0, 1fr); gap: 14px; padding: 14px } .seg-th { display: none } .seg-logo img { height: 56px } .seg-p { font-size: 14px } }
+@media (prefers-reduced-motion: reduce) { .seg-th img { transition: none } }
+
+/* Patreon: Sunset block with Ed, last on the home page and first on /members/ */
+.pat { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(220px, 34%); align-items: end; background: var(--sunset); color: var(--slate-ink); padding: 0 max(5vw, 16px); overflow: hidden }
+.pat-txt { padding: 48px 0 52px; max-width: 720px }
+.pat h1, .pat h2 { color: var(--slate-ink); margin: 4px 0 10px; font-size: clamp(30px, 3.4vw, 48px) }
+.pat .lede, .pat p { color: var(--slate-ink) }
+.pat-list { list-style: none; padding: 0; margin: 18px 0 24px; display: flex; flex-wrap: wrap; gap: 8px }
+.pat-list li { background: var(--slate-ink); color: var(--snow); padding: 8px 12px; font-weight: 700; font-size: 14px }
+.pat-cta { display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: center; margin: 0 }
+.pat-more { color: var(--slate-ink); font-weight: 700 }
+.pat-ed { width: 100%; max-width: 380px; height: auto; justify-self: center; display: block; margin-top: 24px }
+.pat-top .pat-txt { padding-top: 64px }
+@media (max-width: 760px) { .pat { grid-template-columns: 1fr } .pat-ed { max-width: 220px; justify-self: end; margin-top: -40px } .pat-txt { padding-bottom: 0 } }
+
+/* Pop-up player */
+.vbox { padding: 0; border: 0; background: transparent; width: min(1100px, 94vw); max-width: none; max-height: none; overflow: visible }
+.vbox::backdrop { background: rgba(28, 33, 46, .92) }
+.vbox-in { position: relative; aspect-ratio: 16 / 9; background: #000 }
+.vbox-in.is-short { aspect-ratio: 9 / 16; width: min(380px, 88vw, calc(80vh * 9 / 16)); margin: 0 auto }
+.vbox-in iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0 }
+.vbox-x { display: block; margin: 0 0 10px auto; background: var(--sunset); color: var(--slate-ink); border: 0; font: 700 15px/1 Montserrat, sans-serif; padding: 12px 16px; cursor: pointer }
+.vbox-x:hover { background: var(--shalimar) }
+
+/* Clip band in slate so it doesn't merge with the Patreon block below it */
+.send { background: var(--slate-ink); color: var(--snow) } .send h2, .send p { color: var(--snow) } .send a:not(.btn) { color: var(--shalimar) }
+.send .btn.dark { background: var(--sunset); color: var(--slate-ink) } .send .btn.dark:hover { background: var(--shalimar) }
+
+/* Reel: every card the same frame, so swiping feels even. Vertical clips sit pillarboxed. */
+.reel .clip, .reel .clip.is-short { width: min(520px, 84vw) }
+.reel .clip-img, .reel .clip.is-short .clip-img { aspect-ratio: 16 / 9; background-color: #1c212e }
+.reel .clip.is-short .clip-img img { object-fit: contain }
+@media (max-width: 700px) {
+  .reel .clip, .reel .clip.is-short { width: 82vw }
+  .reel .clip-img, .reel .clip.is-short .clip-img { aspect-ratio: 4 / 5 }
+  .reel .clip:not(.is-short) .clip-img img { object-fit: contain }
+}
+.reel .clip-img, .reel .clip.is-fc .clip-img { background: #1c212e }
+.yt::before { content: "Play episode" }
+@media (max-width: 700px) {
+  .latest-txt > p:not(.kicker):not(:has(.btn)) { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden }
+  .fc-title { width: 240px }
+  .fc-latest { font-size: 14px }
+}
